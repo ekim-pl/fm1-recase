@@ -1,0 +1,7 @@
+*
+!*.scad
+!*.py
+!*.md
+!web/
+!export/
+!views/

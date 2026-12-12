@@ -1,0 +1,13 @@
+services:
+  studio:
+    build: .
+    platform: linux/amd64
+    init: true
+    ports:
+      - "127.0.0.1:${FM1_PORT:-18769}:18769"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18769/health',timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

@@ -1,0 +1,162 @@
+import * as T from './vendor/three.module.min.js';
+
+const angles = {front:[19,49], parts:[20,34], inside:[-17,63], rear:[195,17], under:[160,-55]};
+const degrees = Math.PI / 180;
+
+function readSTL(bytes) {
+  const view = new DataView(bytes);
+  const count = view.getUint32(80, true);
+  if (!count || count*50+84 !== bytes.byteLength) throw Error('Invalid STL preview');
+  const xyz = new Float32Array(count*9);
+  for (let i=0; i<count; i++) {
+    for (let k=0; k<9; k++) xyz[9*i+k] = view.getFloat32(96+50*i+4*k, true);
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.BufferAttribute(xyz,3));
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export function viewer(colors) {
+  const canvas = document.querySelector('canvas');
+  const buttons = [...document.querySelectorAll('[data-view]')];
+  let view = 'parts', yaw, pitch, zoom, model, profile;
+  const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
+  if (!context) {
+    canvas.hidden = document.querySelector('.tools').hidden = document.querySelector('.colors').hidden = true;
+    const fallback = document.querySelector('#fallback');
+    fallback.hidden = false;
+    const select = name => {
+      fallback.src = '/views/'+name+'.png';
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view===name));
+    };
+    buttons.forEach(b => b.onclick = () => select(b.dataset.view));
+    select(view);
+    document.querySelector('#hint').textContent = 'Default model photos · WebGL 2 unavailable';
+    return {load: async()=>{}, color:()=>{}};
+  }
+  const renderer = new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.VSMShadowMap;
+  const scene = new T.Scene();
+  const camera = new T.OrthographicCamera(-1,1,1,-1,1,1200);
+  camera.up.set(0,0,1);
+  const key = new T.DirectionalLight(0xfff6e8,2.1);
+  key.position.set(-72,-92,305);
+  key.castShadow = true;
+  Object.assign(key.shadow.camera, {left:-130,right:130,top:130,bottom:-130,near:1,far:600});
+  key.shadow.mapSize.set(1024,1024);
+  key.shadow.radius = 6;
+  key.shadow.blurSamples = 8;
+  key.shadow.normalBias = 0.12;
+  key.shadow.bias = -0.00015;
+  const underside = new T.DirectionalLight(0xfffaf3,1.9);
+  underside.position.set(-1,1,-2);
+  scene.add(underside);
+  const rim = new T.DirectionalLight(0xf4fcff,1.25);
+  rim.position.set(1,1,0.5);
+  scene.add(key, rim, new T.HemisphereLight(0xffffff,0x9caea3,1.64));
+  const plane = new T.Mesh(new T.PlaneGeometry(600,600),new T.ShadowMaterial({opacity:.105}));
+  plane.receiveShadow = true;
+  scene.add(plane);
+  const materials = {};
+  for (const [part,color] of Object.entries(colors)) {
+    materials[part] = new T.MeshStandardMaterial({color,roughness:.72});
+  }
+
+  function draw() {
+    if (!profile || !canvas.clientWidth) return;
+    const aspect = canvas.clientWidth / canvas.clientHeight;
+    const center = view==='parts' ? profile.height*.5+14 : view==='inside' ? 3 : profile.height*.5;
+    const vertical = view==='parts' ? 158 : view==='rear' ? 96 : 139;
+    const scale = Math.max(profile.width/161.5, profile.depth/96.5, 1);
+    const half = scale * Math.max(vertical*1.30,215/aspect)/(2*zoom);
+    Object.assign(camera,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
+    const a = yaw*degrees, b = pitch*degrees;
+    camera.position.set(450*Math.sin(a)*Math.cos(b), -450*Math.cos(a)*Math.cos(b), center+450*Math.sin(b));
+    camera.lookAt(0,0,center);
+    camera.updateProjectionMatrix();
+    plane.visible = pitch>8;
+    renderer.render(scene,camera);
+  }
+
+  function select(name) {
+    view = name;
+    [yaw,pitch] = angles[name];
+    zoom = 1;
+    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view===name));
+    if (!profile) return;
+    const p = profile, d = name==='parts' ? 34 : 0;
+    for (const mesh of model.children) {
+      mesh.visible = name!=='inside' || mesh.name==='base';
+      switch (mesh.name) {
+        case 'base': mesh.position.set(0,-p.depth/2,0); break;
+        case 'top': mesh.position.set(0,p.depth/2,p.height+d); mesh.rotation.x=Math.PI; break;
+        case 'ports': mesh.position.set(p.port_x,p.depth/2+d*.72,p.seam+d); mesh.rotation.x=Math.PI/2; break;
+        case 'foot': {
+          const [x,y] = p.feet[mesh.userData.i];
+          mesh.position.set(x,y-p.depth/2,p.foot_seat-p.foot_tape-d/2);
+          mesh.rotation.x=Math.PI;
+        }
+      }
+    }
+    plane.position.z = name==='inside' ? -.05 : -p.foot_h-d/2-.05;
+    draw();
+  }
+
+  async function load(id, params) {
+    const next = new T.Group();
+    await Promise.all(Object.keys(colors).map(async part=>{
+      const response = await fetch('/models/'+id+'/'+part+'.stl');
+      if(!response.ok) throw Error('Unable to load '+part+'.stl');
+      const geometry = readSTL(await response.arrayBuffer());
+      for (let i=0;i<(part==='foot'?4:1);i++) {
+        const mesh = new T.Mesh(geometry,materials[part]);
+        mesh.name=part;
+        mesh.userData.i=i;
+        mesh.castShadow = mesh.receiveShadow = true;
+        next.add(mesh);
+      }
+    }));
+    if (model) {
+      model.children.forEach(m=>m.geometry.dispose());
+      scene.remove(model);
+    }
+    scene.add(next);
+    model=next;
+    profile=structuredClone(params);
+    select(view);
+  }
+  const rotate=(dx,dy)=>{
+    yaw-=dx*.38;
+    pitch=Math.max(-89.5, Math.min(89.5,pitch+dy*.38));
+    draw();
+  };
+  const magnify=factor=>{zoom=Math.min(4,Math.max(.5,zoom*factor));draw();};
+  let drag;
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    drag=[e.clientX,e.clientY];
+  };
+  canvas.onpointermove=e=>{
+    if(!drag || !canvas.hasPointerCapture(e.pointerId)) return;
+    rotate(e.clientX-drag[0], e.clientY-drag[1]);
+    drag=[e.clientX,e.clientY];
+  };
+  canvas.onlostpointercapture=()=>drag=null;
+  canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001));};
+  canvas.onkeydown=e=>{
+    const change={ArrowUp:[0,12],ArrowDown:[0,-12],ArrowLeft:[-12,0],ArrowRight:[12,0]}[e.key];
+    if(change){e.preventDefault();rotate(...change);}
+  };
+  buttons.forEach(b=>b.onclick=()=>select(b.dataset.view));
+  document.querySelector('#home').onclick=()=>select(view);
+  document.querySelector('#in').onclick=()=>magnify(1.2);
+  document.querySelector('#out').onclick=()=>magnify(1/1.2);
+  new ResizeObserver(()=>{
+    renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+    draw();
+  }).observe(canvas);
+  return {load,color:(name,value)=>{materials[name].color.set(value);draw();}};
+}

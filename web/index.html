@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FM-1 Recase · Case Studio</title>
+  <link rel="icon" href="/web/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="/web/mark.svg" width="31" height="31" alt="">Case Studio</div>
+    <div class="actions">
+      <input id="upload" type="file" accept=".json,application/json" hidden>
+      <button id="load"><i data-icon="folder"></i>Load profile</button>
+      <button id="save"><i data-icon="save"></i>Save profile</button>
+      <button id="reset" title="Reset to original dimensions" aria-label="Reset to original dimensions"><i data-icon="reset"></i></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="workspace">
+      <div class="intro">
+        <div><p class="kicker">M-VAVE <span>/</span> Enclosure configurator</p><h1>FM-1 <em>Recase</em></h1></div>
+        <select id="unit" aria-label="Display units"><option>mm</option><option>in</option></select>
+      </div>
+      <div class="stage">
+        <nav id="views" aria-label="Model view">
+          <button data-view="front">Assembly</button><button data-view="parts" aria-pressed="true">Exploded</button>
+          <button data-view="inside">Interior</button><button data-view="rear">Rear ports</button><button data-view="under">Underside</button>
+        </nav>
+        <canvas tabindex="0" aria-label="3D enclosure. Drag or use arrow keys to rotate. Scroll to zoom."></canvas>
+        <img id="fallback" hidden alt="Default enclosure view">
+        <div class="caption"><span id="hint"><i data-icon="move"></i>Drag to rotate</span>
+          <div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+          <button id="home" aria-label="Fit to view" title="Fit to view"><i data-icon="fit"></i></button></div>
+        </div>
+      </div>
+      <div class="measure">
+        <div><small>Enclosure</small><strong id="size">—</strong></div>
+        <div><small>Battery clearance</small><strong id="space">—</strong></div>
+        <div><small>Print quantity</small><strong>7 parts</strong></div>
+      </div>
+      <div id="status" role="status" aria-live="polite">Loading enclosure…</div>
+      <details class="log"><summary>Generator log</summary><pre id="log"></pre></details>
+    </section>
+    <aside>
+      <div class="switch" aria-label="Configuration">
+        <button id="showExport" aria-pressed="true">Print files</button>
+        <button id="showFit" aria-pressed="false">Dimensions</button>
+      </div>
+      <section id="export">
+        <h2>Print project</h2>
+        <label>Printer &amp; slicer<select id="printer"><option value="universal">Universal · Any slicer</option></select></label>
+        <label id="stock" hidden>Material<select id="material"></select></label>
+        <label>Download format<select id="format">
+          <option value="zip">Complete package (.zip)</option>
+          <option value="project">3MF project</option>
+          <optgroup label="Individual STL"><option value="top.stl">Upper shell</option><option value="base.stl">Recessed base</option><option value="ports.stl">Rear insert</option><option value="foot.stl">Foot · print 4 copies</option></optgroup>
+          <option value="FM1.svg">Fit template · 1:1 (.svg)</option>
+        </select></label>
+        <label class="check"><input type="checkbox" id="check">Run interference check<i title="Checks the shell, feet and simplified PCB, speaker and battery volumes. This takes additional time." data-icon="info"></i></label>
+        <button id="download" class="primary" disabled>Download ZIP<i data-icon="download"></i></button>
+        <small id="contents">3MF, STL, CAD, fit template and profile</small>
+        <section class="colors">
+          <h3>Preview colors</h3>
+          <div id="palette"></div>
+        </section>
+        <p class="note"><i data-icon="info"></i><span>Prototype fit. Check the template against your FM-1 and review supports under the recessed base. <a href="/fit" target="_blank" rel="noopener">Fit guide ↗</a></span></p>
+      </section>
+      <section id="fit" hidden>
+        <h2>Dimensions <small id="units">mm</small></h2>
+        <p class="muted">Measure X from the center, Y from the front and Z from the bottom rim.</p>
+        <form id="fields"></form>
+        <button class="primary" id="apply" disabled>Rebuild preview<i data-icon="cube"></i></button>
+        <p id="validation" role="alert"></p>
+      </section>
+    </aside>
+  </main>
+  <footer class="wrap"><span>FM-1 Recase &nbsp; / &nbsp; Local workspace</span><a href="/guide" target="_blank" rel="noopener">Documentation ↗</a></footer>
+</body>
+</html>
