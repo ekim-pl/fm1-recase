@@ -7,6 +7,7 @@ output_dir=${2:-build/pages}
 
 PYTHONPATH="$template_dir/scripts" python3 - "$output_dir" <<'PY'
 import sys
+from os.path import relpath
 from pathlib import Path
 
 from build_site import MD, build
@@ -17,10 +18,11 @@ MD.options["html"] = True
 MD.enable(["html_block", "html_inline"])
 build(Path("website"), output)
 
-for page in output.glob("*.html"):
+for page in output.rglob("*.html"):
     html = page.read_text(encoding="utf-8")
+    stylesheet = Path(relpath(output / "assets/layout.css", page.parent)).as_posix()
     page.write_text(
-        html.replace("</head>", '  <link rel="stylesheet" href="assets/layout.css">\n</head>', 1),
+        html.replace("</head>", f'  <link rel="stylesheet" href="{stylesheet}">\n</head>', 1),
         encoding="utf-8",
     )
 PY

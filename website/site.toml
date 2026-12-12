@@ -30,7 +30,22 @@ switch = "Language"
 
 [languages.en.pages]
 index = "Home"
-setup = "Installation"
+setup = "Setup"
 configure = "Configure"
-print = "Print and assemble"
+print = "Print"
 gallery = "Gallery"
+
+[languages.pl]
+label = "Polski"
+skip = "Przejdź do treści"
+sections = "Nawigacja projektu"
+author = "Strona i profile autora"
+repo = "Repozytorium GitHub"
+switch = "Język"
+
+[languages.pl.pages]
+index = "Start"
+setup = "Instalacja"
+configure = "Ustawienia"
+print = "Druk"
+gallery = "Galeria"

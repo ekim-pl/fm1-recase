@@ -1,6 +1,6 @@
 # Build the project website
 
-The English site uses the same [ekiM Pages template](https://github.com/ekim-pl/pages-template) as FM-1 Case 360. Edit the pages in [en/](en/) and navigation or colors in [site.toml](site.toml). The site build copies the default print files and CAD renders from the repository.
+The site uses the same [ekiM Pages template](https://github.com/ekim-pl/pages-template) as FM-1 Case 360. Edit the English pages in [en/](en/), the Polish pages in [pl/](pl/), and the navigation and colors in [site.toml](site.toml). English is served at the project URL and Polish at `pl/`. Keep matching filenames so the language switch opens the equivalent page. The build shares the default print files, CAD renders and poster across both languages.
 
 ## Build locally
 

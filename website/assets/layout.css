@@ -127,3 +127,109 @@ main:has(.hero, .gallery-grid) {
     justify-self: center;
   }
 }
+header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: .35rem .65rem;
+  padding-block: .85rem;
+}
+
+header .brand {
+  width: auto;
+  gap: .5rem;
+}
+
+header .brand img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+header > nav:first-of-type {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: .2rem;
+}
+
+header > nav:first-of-type a[href$="index.html"] {
+  display: none;
+}
+
+header > nav:first-of-type a,
+header > nav a[hreflang],
+header > .repo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: .5rem;
+  border-radius: .4rem;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+
+header > nav:first-of-type a {
+  gap: .33rem;
+}
+
+header > nav:first-of-type a::before {
+  content: "";
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  background: currentColor;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+
+header a[href$="setup.html"] { --nav-icon: url("icons/setup.svg"); }
+header a[href$="configure.html"] { --nav-icon: url("icons/configure.svg"); }
+header a[href$="print.html"] { --nav-icon: url("icons/print.svg"); }
+header a[href$="gallery.html"] { --nav-icon: url("icons/gallery.svg"); }
+
+header > nav:first-of-type a:hover,
+header > nav:first-of-type a[aria-current="page"],
+header > nav a[hreflang] {
+  background: var(--panel);
+}
+
+header > nav a[hreflang] {
+  border: 1px solid var(--line);
+}
+
+header > .repo {
+  gap: 0;
+  font-size: 0;
+}
+
+header > .repo:hover {
+  background: var(--panel);
+}
+
+
+@media (max-width: 760px) {
+  header {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: .35rem;
+  }
+
+  header .brand {
+    grid-column: 1 / -1;
+  }
+
+  header > nav:first-of-type {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 490px) {
+  header > nav:first-of-type a {
+    min-width: 2.45rem;
+    padding-inline: 0;
+    font-size: 0;
+  }
+
+  header > nav:first-of-type a::before {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+}

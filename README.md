@@ -6,7 +6,7 @@
 
 A parametric, 3D-printable replacement shell for the original M-VAVE FM-1 electronics. Case Studio is a local browser configurator for adjusting dimensions, inspecting the enclosure in 3D, and exporting printable parts or unsliced slicer projects.
 
-[Project website](https://ekim-pl.github.io/fm1-recase/) · [Quick start](#quick-start) · [Fit guide](FIT.md) · [Default print files](export/)
+[Project website](https://ekim-pl.github.io/fm1-recase/) · [Polska wersja](https://ekim-pl.github.io/fm1-recase/pl/) · [Quick start](#quick-start) · [Fit guide](FIT.md) · [Default print files](export/)
 
 ![FM-1 Recase poster showing the upper shell, recessed base, orange rear insert and feet in an exploded view](website/assets/fm1-recase-poster.webp)
 
