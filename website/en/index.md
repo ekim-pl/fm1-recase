@@ -15,3 +15,5 @@ Replace the factory shell of an M-VAVE FM-1 with a printable enclosure for its o
 [See the enclosure from five angles](gallery.html).
 
 FM-1 Recase is an independent project by **ekiM**. M-VAVE and FM-1 are names of their respective owner.
+
+[ekiM’s personal website](https://ekim-pl.github.io/) · [ekiM on GitHub](https://github.com/ekim-pl)

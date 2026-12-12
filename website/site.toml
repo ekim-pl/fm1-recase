@@ -25,7 +25,7 @@ label = "English"
 skip = "Skip to content"
 sections = "Project navigation"
 author = "Author website and profiles"
-repo = "GitHub"
+repo = "GitHub repository"
 switch = "Language"
 
 [languages.en.pages]
