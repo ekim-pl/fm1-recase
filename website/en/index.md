@@ -1,10 +1,12 @@
-# FM-1 Recase
-
-Replace the factory shell of an M-VAVE FM-1 with a printable enclosure for its original electronics. The parametric design has an upper shell, a recessed base, a removable rear port insert and four separate feet.
-
-![FM-1 Recase project poster with an exploded view of the printable enclosure](assets/fm1-recase-poster.webp)
-
-**Prototype.** Check the template and rear insert against your instrument before printing the full case.
+<section class="hero" aria-labelledby="project-title">
+  <div class="hero-copy">
+    <h1 id="project-title">FM-1 Recase</h1>
+    <p class="hero-claim">A 3D-printable replacement shell for the M-VAVE FM-1.</p>
+    <p>Reuse the original electronics in a parametric enclosure with an upper shell, a recessed base, a removable rear port insert and four feet.</p>
+    <p><strong>Prototype.</strong> Check the <a href="print.html">fit template and rear insert</a> against your instrument before printing the full case.</p>
+  </div>
+  <img src="assets/fm1-recase-poster.webp" width="1122" height="1402" alt="Project poster showing the upper shell, recessed base, orange rear insert and feet in an exploded view">
+</section>
 
 ## Get started
 
