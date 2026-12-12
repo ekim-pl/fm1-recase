@@ -1,0 +1,72 @@
+name: GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to GitHub Pages
+        type: boolean
+        default: false
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Read template revision
+        id: template
+        run: echo "ref=$(cat website/template-version.txt)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ekim-pl/pages-template
+          ref: ${{ steps.template.outputs.ref }}
+          ssh-key: ${{ secrets.PAGES_TEMPLATE_SSH_KEY }}
+          persist-credentials: false
+          path: .ekim-pages
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: python3 -m pip install -r .ekim-pages/requirements.txt
+
+      - name: Build website
+        run: bash website/build.sh
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.publish }}
+        with:
+          name: fm1-recase-website
+          path: build/pages
+          include-hidden-files: true
+
+      - uses: actions/upload-pages-artifact@v4
+        if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+        with:
+          path: build/pages
+
+  deploy:
+    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

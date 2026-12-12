@@ -1,0 +1,36 @@
+name = "FM-1 Recase"
+repository = "https://github.com/ekim-pl/fm1-recase"
+logo = "mark.svg"
+favicon = "mark.svg"
+default_language = "en"
+
+[theme]
+scheme = "light"
+bg = "#f3eee1"
+panel = "#fffbf2"
+text = "#172b40"
+muted = "#526371"
+accent = "#804500"
+line = "#d9d4c7"
+heading_em = "#804500"
+focus = "#985300"
+body_font = "system-ui, -apple-system, sans-serif"
+heading_font = "system-ui, sans-serif"
+heading_weight = 700
+body_px = 16
+line_height = 1.65
+
+[languages.en]
+label = "English"
+skip = "Skip to content"
+sections = "Project navigation"
+author = "Author website and profiles"
+repo = "GitHub"
+switch = "Language"
+
+[languages.en.pages]
+index = "Home"
+setup = "Installation"
+configure = "Configure"
+print = "Print and assemble"
+gallery = "Gallery"

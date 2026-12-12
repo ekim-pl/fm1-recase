@@ -5,3 +5,7 @@ __pycache__/
 .env.*
 .pytest_cache/
 variant/
+/.ekim-pages/
+/build/
+.DS_Store
+Thumbs.db

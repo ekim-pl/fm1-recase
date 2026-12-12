@@ -1,7 +1,11 @@
 *
-!*.scad
-!*.py
-!*.md
+!README.md
+!FIT.md
+!check.scad
+!fm1.scad
+!generate.py
+!projects.py
+!server.py
 !web/
 !export/
 !views/
