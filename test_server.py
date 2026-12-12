@@ -40,6 +40,7 @@ class StudioTest(unittest.TestCase):
             self.assertTrue(set(server.EXPORTS) <= set(archive.namelist()))
             self.assertEqual(json.loads(archive.read("profile.json")), generate.DEFAULTS)
             self.assertIn(b"FIT TEMPLATE", archive.read("FM1.svg"))
+            self.assertEqual(archive.read("web/mark.svg"), urlopen(self.base+"/web/mark.svg").read())
             self.assertIn(b"module base()", archive.read("fm1.scad"))
         for part in generate.PARTS:
             name = part + ".stl"

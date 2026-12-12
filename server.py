@@ -84,6 +84,7 @@ class Studio:
             z.write(ROOT/"check.scad", "check.scad")
             z.write(ROOT/"generate.py", "generate.py")
             z.write(ROOT/"FIT.md", "FIT.md")
+            z.write(ROOT/"web/mark.svg", "web/mark.svg")
         return f"FM1-{target}.zip", stream.getvalue()
 
 

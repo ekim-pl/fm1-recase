@@ -1,4 +1,4 @@
-# FM-1 Recase fit guide
+# <img src="web/mark.svg" width="36" height="36" alt="" align="absmiddle"> FM-1 Recase fit guide
 
 The default enclosure is a prototype for the original M-VAVE FM-1 electronics. The dimensions below describe the CAD profile. Verify them against your unit before assembly.
 

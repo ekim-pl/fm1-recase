@@ -1,4 +1,4 @@
-# FM-1 Recase
+# <img src="web/mark.svg" width="36" height="36" alt="" align="absmiddle"> FM-1 Recase
 
 [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](#run-with-docker)
 [![OpenSCAD](https://img.shields.io/badge/CAD-OpenSCAD-F9D72C?logo=openscad&logoColor=black)](fm1.scad)
