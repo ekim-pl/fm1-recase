@@ -17,6 +17,6 @@ Open `build/pages/index.html`. The output is ignored by Git. To use a template t
 
 ## Build in GitHub Actions
 
-Configure the repository secret `PAGES_TEMPLATE_SSH_KEY` with a read-only deploy key for the private template, as in FM-1 Case 360. Run the **GitHub Pages** workflow from `main` to get an artifact through GitHub Actions.
+The **GitHub Pages** workflow builds the site on pushes to `main` that change the website, default exports, CAD renders, or workflow. You can also run it manually from `main`.
 
-For a public site, first select **GitHub Actions** as the source in **Settings → Pages**, then run the workflow with **Publish to GitHub Pages** selected. Confirm the intended audience before enabling Pages. A site published from a personal repository can be public even when its source repository is private. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+The build uses the `PAGES_TEMPLATE_SSH_KEY` repository secret to read the pinned revision of the private template. With **GitHub Actions** selected as the source in **Settings → Pages**, the workflow publishes each successful build. The generated site is available as a workflow artifact even when Pages is disabled. [GitHub Pages publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
