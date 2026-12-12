@@ -5,7 +5,7 @@
     <p>Przełóż oryginalną elektronikę do parametrycznej obudowy z górną pokrywą, podstawą z zagłębieniem, wyjmowaną wkładką na tylne złącza i czterema nóżkami.</p>
     <p><strong>Prototyp.</strong> Przed wydrukiem całej obudowy sprawdź <a href="print.html">szablon montażowy i tylną wkładkę</a> na swoim instrumencie.</p>
   </div>
-  <img src="../assets/fm1-recase-poster.webp" width="1122" height="1402" alt="Plakat projektu pokazujący osobno górną pokrywę, podstawę z zagłębieniem, pomarańczową wkładkę tylną i nóżki">
+  <img src="../assets/fm1-recase-exploded.webp" width="1122" height="810" alt="Widok rozstrzelony obudowy FM-1 z górną pokrywą, podstawą z zagłębieniem, pomarańczową wkładką tylną i nóżkami">
 </section>
 
 ## Od czego zacząć

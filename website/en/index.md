@@ -5,7 +5,7 @@
     <p>Reuse the original electronics in a parametric enclosure with an upper shell, a recessed base, a removable rear port insert and four feet.</p>
     <p><strong>Prototype.</strong> Check the <a href="print.html">fit template and rear insert</a> against your instrument before printing the full case.</p>
   </div>
-  <img src="assets/fm1-recase-poster.webp" width="1122" height="1402" alt="Project poster showing the upper shell, recessed base, orange rear insert and feet in an exploded view">
+  <img src="assets/fm1-recase-exploded.webp" width="1122" height="810" alt="Exploded view of the FM-1 enclosure showing the upper shell, recessed base, orange rear insert and feet">
 </section>
 
 ## Get started
