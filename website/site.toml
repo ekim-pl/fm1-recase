@@ -26,7 +26,7 @@ skip = "Skip to content"
 sections = "Project navigation"
 author = "Author website and profiles"
 repo = "GitHub repository"
-switch = "Language"
+switch = "Choose language"
 
 [languages.en.pages]
 index = "Home"
@@ -34,18 +34,3 @@ setup = "Setup"
 configure = "Configure"
 print = "Print"
 gallery = "Gallery"
-
-[languages.pl]
-label = "Polski"
-skip = "Przejdź do treści"
-sections = "Nawigacja projektu"
-author = "Strona i profile autora"
-repo = "Repozytorium GitHub"
-switch = "Język"
-
-[languages.pl.pages]
-index = "Start"
-setup = "Instalacja"
-configure = "Ustawienia"
-print = "Druk"
-gallery = "Galeria"

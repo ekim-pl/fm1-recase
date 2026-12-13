@@ -146,7 +146,6 @@ header .brand img {
 
 header > nav:first-of-type {
   justify-content: center;
-  flex-wrap: nowrap;
   gap: .2rem;
 }
 
@@ -155,7 +154,6 @@ header > nav:first-of-type a[href$="index.html"] {
 }
 
 header > nav:first-of-type a,
-header > nav a[hreflang],
 header > .repo {
   display: inline-flex;
   align-items: center;
@@ -187,13 +185,8 @@ header a[href$="print.html"] { --nav-icon: url("icons/print.svg"); }
 header a[href$="gallery.html"] { --nav-icon: url("icons/gallery.svg"); }
 
 header > nav:first-of-type a:hover,
-header > nav:first-of-type a[aria-current="page"],
-header > nav a[hreflang] {
+header > nav:first-of-type a[aria-current="page"] {
   background: var(--panel);
-}
-
-header > nav a[hreflang] {
-  border: 1px solid var(--line);
 }
 
 header > .repo {
@@ -205,6 +198,43 @@ header > .repo:hover {
   background: var(--panel);
 }
 
+.gtranslate_wrapper {
+  line-height: 0;
+}
+
+.gtranslate_wrapper .gglobe {
+  opacity: 1;
+}
+
+.gtranslate_wrapper:empty,
+.gtranslate_wrapper:not(:empty):not(.unavailable) + .translation-help {
+  display: none;
+}
+
+.translation-help {
+  max-width: 10rem;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.gglobe:focus-visible {
+  outline: 3px solid var(--focus, var(--accent));
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+header .languages .gsatelite {
+  background: var(--panel);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.gtranslate_wrapper .gsatelites {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
 
 @media (max-width: 760px) {
   header {
@@ -218,6 +248,21 @@ header > .repo:hover {
 
   header > nav:first-of-type {
     justify-content: flex-start;
+  }
+
+  .gtranslate_wrapper .gglobe {
+    position: relative;
+  }
+
+  .gtranslate_wrapper .gglobe::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .gtranslate_wrapper .gsatelite.gt-current-lang img {
+    transform: none;
+    box-shadow: 0 0 0 2px var(--accent);
   }
 }
 

@@ -1,6 +1,12 @@
 # <img src="assets/mark.svg" width="36" height="36" alt="" align="absmiddle"> Build the project website
 
-The site uses the same [ekiM Pages template](https://github.com/ekim-pl/pages-template) as FM-1 Case 360. Edit the English pages in [en/](en/), the Polish pages in [pl/](pl/), and the navigation and colors in [site.toml](site.toml). English is served at the project URL and Polish at `pl/`. Keep matching filenames so the language switch opens the equivalent page. The build shares the default print files, CAD renders and poster across both languages.
+The site uses the [ekiM Pages template](https://github.com/ekim-pl/pages-template). Edit the original English pages in [en/](en/) and the navigation and colors in [site.toml](site.toml).
+
+## Languages
+
+The globe in the header offers the same 19 languages as the FM1 Flasher site, including the English original. GTranslate checks the browser language on the first visit and remembers the selection across pages. Existing `pl/` URLs serve the English original and request Polish from the widget.
+
+GTranslate loads from an external CDN. Translation can send page text to an external service. If the widget is unavailable, the English original remains readable and the browser’s Translate option may be available.
 
 ## Build locally
 
