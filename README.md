@@ -30,6 +30,16 @@ Open [Case Studio](http://127.0.0.1:18769). The first build downloads OpenSCAD a
 - If port 18769 is busy, put `FM1_PORT=18770` in a local `.env` file next to `compose.yaml` and open [port 18770](http://127.0.0.1:18770) after restarting.
 - Save your profiles and downloads before stopping with `docker compose down`. The last ten custom builds are cached for the life of the server.
 
+### Optional access from a trusted local network
+
+Set `FM1_LAN_IP` in your local `.env` file to this computer’s Wi-Fi or Ethernet IPv4 address. Run the following command to keep localhost access and also publish Case Studio on that address.
+
+```sh
+docker compose -f compose.yaml -f compose.lan.yaml up --build -d
+```
+
+Open the configured address on port 18769 or your custom `FM1_PORT`. Anyone who can reach that address can use the generator without signing in. Run `docker compose up -d` to return to localhost only.
+
 ### Run without Docker
 
 Install Python 3.10+ and OpenSCAD 2021.01 or newer. Put `openscad` on your PATH, then run this from the repository root. Generation uses the Python standard library.
@@ -47,9 +57,24 @@ Open [Case Studio](http://127.0.0.1:18769) for universal exports. Printer-specif
 3. Under **Print files**, choose **Universal** for a generic seven-part 3MF or a supported printer for a two-plate project. Plate one contains the top and base. Plate two contains the rear insert and four feet.
 4. Choose a ZIP, 3MF, individual STL or 1:1 SVG. The ZIP includes the universal exports, configured OpenSCAD source, CLI generator, dimensions and fit guide. It also includes the printer-specific 3MF when selected.
 
+### Shell artwork and panel graphics
+
+In **Print files → Download format**, select **Shell artwork · FullSpectrum U1 (.3mf)** in Docker or **Shell artwork · Textured OBJ (.zip)**. Choose **Upper shell** or **Recessed base** under **Edit and export**. Each part keeps its own image, placement, colors and coverage while the page is open. WebGL 2 previews both designs together. Download each part separately.
+
+**Face and sides** wraps the image around the outer walls and rounded corners. **Face only** leaves the sides in the background color. With the keyboard edge at the bottom, view the top from above and the base from underneath. Choose PNG, JPEG or WebP up to 20 MiB. Fill, fit or repeat the image, then adjust scale and offsets. Transparent areas use the shell background. **Two colors** maps dark pixels and graphics to the ink color.
+
+For the upper shell, choose **Panel graphics → Outline** or **Studio** for knob labels, opening outlines and an editable project name below the screen. Studio adds dial marks and a name badge. Use the graphics alone or over a photo. They follow the preview dimensions independently of photo placement. Rebuild after dimension edits and check label clearance, especially with larger knobs or less space between the display and keyboard. **Save transparent PNG** saves just the graphics using the current layout and margins.
+
+**Native 3MF** uses the bundled FullSpectrum 0.9.14 CLI and Snapmaker U1 (0.4 mm nozzle, 0.20 mm layers). Choose PLA or PETG and set the colors of the loaded spools. Filament 1 is the shell background. Two-color mode uses filament 2 for dark areas. Full color uses a four-filament palette. The preview shows the source colors, which may differ from printed mixtures. The generator reopens and saves the project in FullSpectrum and checks the embedded image, triangle mapping, palette and plate. Open the resulting project in the matching FullSpectrum release to review the image map, tool assignments and first layers before printing. Regular slicers may ignore the image.
+
+**Textured OBJ** is also available without FullSpectrum installed. Extract the ZIP into one directory. Open `top.obj` or `base.obj` at 100% in [OrcaSlicer FullSpectrum](https://github.com/ratdoux/OrcaSlicer-FullSpectrum/releases) with the matching MTL and PNG beside it. Import the material texture as an image map, choose the printer, assign actual filaments and inspect the first layers before saving a project. The exterior faces down. Use this shell in place of the corresponding plain part.
+
+Both artwork formats contain only the selected part. FullSpectrum 0.9.14 crashes on the two-plate assembly in the Docker CLI. Use the standard exports for the remaining parts. Ordinary ZIP, STL, 3MF and dimension profiles omit artwork. Keep your original image for further edits. The exported texture is up to 1536 pixels on its longest side, including a 5% background margin on each edge.
+
 | Slicer bundled in Docker | Printer presets |
 | --- | --- |
 | OrcaSlicer 2.4.2 | Generic Marlin, Anycubic Kobra S1, Snapmaker U1, Snapmaker Artisan |
+| Snapmaker Orca FullSpectrum 0.9.14 | Snapmaker U1 (top or base artwork) |
 | Snapmaker Orca 2.4.1 | Snapmaker U1, Snapmaker Artisan |
 | Anycubic Slicer Next 2.0.0.6 | Anycubic Kobra S1 |
 

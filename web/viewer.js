@@ -18,7 +18,7 @@ function readSTL(bytes) {
 }
 
 export function viewer(colors) {
-  const canvas = document.querySelector('canvas');
+  const canvas = document.querySelector('.stage canvas');
   const buttons = [...document.querySelectorAll('[data-view]')];
   let view = 'parts', yaw, pitch, zoom, model, profile;
   const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
@@ -33,7 +33,7 @@ export function viewer(colors) {
     buttons.forEach(b => b.onclick = () => select(b.dataset.view));
     select(view);
     document.querySelector('#hint').textContent = 'Default model photos · WebGL 2 unavailable';
-    return {load: async()=>{}, color:()=>{}};
+    return {load: async()=>{}, color:()=>{},artwork:()=>{}};
   }
   const renderer = new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -111,6 +111,15 @@ export function viewer(colors) {
       const response = await fetch('/models/'+id+'/'+part+'.stl');
       if(!response.ok) throw Error('Unable to load '+part+'.stl');
       const geometry = readSTL(await response.arrayBuffer());
+      if(part==='top'||part==='base'){
+        const response=await fetch('/models/'+id+'/'+part+'.uv');
+        if(!response.ok)throw Error('Unable to load artwork coordinates');
+        const uv=new Float32Array(await response.arrayBuffer());
+        const size=geometry.attributes.position.count*2;
+        if(uv.length!==size*2)throw Error('Artwork mesh mismatch');
+        geometry.userData.layouts=[uv.subarray(0,size),uv.subarray(size)].map(a=>new T.BufferAttribute(a,2));
+        geometry.setAttribute('uv',geometry.userData.layouts[1]);
+      }
       for (let i=0;i<(part==='foot'?4:1);i++) {
         const mesh = new T.Mesh(geometry,materials[part]);
         mesh.name=part;
@@ -158,5 +167,16 @@ export function viewer(colors) {
     renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
     draw();
   }).observe(canvas);
-  return {load,color:(name,value)=>{materials[name].color.set(value);draw();}};
+  function artwork(part,image,wrap){
+    const material=materials[part];
+    const geometry=model?.getObjectByName(part)?.geometry;
+    if(geometry)geometry.setAttribute('uv',geometry.userData.layouts[Number(wrap)]);
+    material.map?.dispose();
+    material.map=image ? new T.CanvasTexture(image) : null;
+    if(material.map) material.map.colorSpace=T.SRGBColorSpace;
+    material.color.set(image ? '#ffffff' : colors[part]);
+    material.needsUpdate=true;
+    draw();
+  }
+  return {load,artwork,color:(name,value)=>{materials[name].color.set(value);draw();}};
 }

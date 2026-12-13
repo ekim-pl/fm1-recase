@@ -9,3 +9,5 @@
 !web/
 !export/
 !views/
+!fullspectrum.py
+!surface.py

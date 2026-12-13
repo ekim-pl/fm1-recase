@@ -55,10 +55,57 @@
         <label id="stock" hidden>Material<select id="material"></select></label>
         <label>Download format<select id="format">
           <option value="zip">Complete package (.zip)</option>
+          <option value="artwork">Shell artwork · Textured OBJ (.zip)</option>
           <option value="project">3MF project</option>
           <optgroup label="Individual STL"><option value="top.stl">Upper shell</option><option value="base.stl">Recessed base</option><option value="ports.stl">Rear insert</option><option value="foot.stl">Foot · print 4 copies</option></optgroup>
           <option value="FM1.svg">Fit template · 1:1 (.svg)</option>
         </select></label>
+        <section id="art" hidden>
+          <h3>Shell artwork</h3>
+          <label>Edit and export<select id="artPart"><option value="top">Upper shell</option><option value="base">Recessed base</option></select></label>
+          <label>Coverage<select id="coverage"><option value="wrap">Face and sides</option><option value="face">Face only</option></select></label>
+          <div id="legendControls">
+            <label>Panel graphics<select id="legend"><option value="none">No graphics</option><option value="line">Outline · labels and rings</option><option value="dial">Studio · dial scales and badges</option></select></label>
+            <div id="lettering" hidden>
+              <label>Project name<input id="projectName" maxlength="24" type="text" value="FM-1 Recase"></label>
+              <label class="swatch" id="legendColor">Graphics color<input type="color" id="letterInk" value="#193f39"></label>
+              <button id="saveLegend">Save transparent PNG</button>
+            </div>
+          </div>
+          <div id="imageDrop">
+            <input type="file" id="photo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" hidden>
+            <button type="button" id="choosePhoto" aria-describedby="imageHelp"><i data-icon="folder"></i>Choose photo or texture</button>
+            <small id="imageHelp">Drop an image here or paste it with Ctrl+V / ⌘V. PNG, JPEG or WebP up to 20 MiB.</small>
+            <button type="button" id="alternatePicker" hidden>Try another file picker</button>
+            <canvas id="imagePreview" width="320" height="144" hidden aria-label="Loaded image"></canvas>
+            <small id="imageName"></small>
+            <small id="imageError" role="alert"></small>
+          </div>
+          <label>Placement<select id="placement">
+            <option value="cover">Fill panel</option><option value="contain">Fit image</option><option value="tile">Repeat texture</option>
+          </select></label>
+          <label>Scale <output id="scaleValue">100%</output><input type="range" id="scale" min="10" max="300" value="100"></label>
+          <label>Horizontal offset<input type="range" id="shiftX" min="-100" max="100" value="0"></label>
+          <label>Vertical offset<input type="range" id="shiftY" min="-100" max="100" value="0"></label>
+          <label>Color mapping<select id="mapping"><option value="photo">Full color</option><option value="mask">Two colors</option></select></label>
+          <div id="mask" hidden>
+            <label class="swatch">Dark areas<input type="color" id="ink" value="#193f39"></label>
+            <label>Brightness threshold<input type="range" id="threshold" min="0" max="255" value="128"></label>
+          </div>
+          <label class="swatch">Shell background<input type="color" id="paper" value="#e7e6d9"></label>
+          <div id="filaments" hidden>
+            <p class="muted">Snapmaker U1 · 0.4 mm · 0.20 mm layers<br>Filament 1 uses the shell background. Match these colors to your loaded spools.</p>
+            <div id="photoColors">
+              <label class="swatch">Filament 2<input type="color" id="second" value="#00b6d6"></label>
+              <label class="swatch">Filament 3<input type="color" id="third" value="#da205e"></label>
+              <label class="swatch">Filament 4<input type="color" id="fourth" value="#ffcf00"></label>
+            </div>
+            <p class="muted" id="maskColors">Filament 2 uses the dark areas color.</p>
+            <p class="muted">Preview shows the source image. Check color mixing and tool assignments in FullSpectrum before slicing.</p>
+          </div>
+          <button id="clearArt">Clear image</button>
+          <p class="muted" id="objHelp">Extract all three files together. Open the OBJ in FullSpectrum and assign filaments there. Standard exports omit artwork.</p>
+        </section>
         <label class="check"><input type="checkbox" id="check">Run interference check<i title="Checks the shell, feet and simplified PCB, speaker and battery volumes. This takes additional time." data-icon="info"></i></label>
         <button id="download" class="primary" disabled>Download ZIP<i data-icon="download"></i></button>
         <small id="contents">3MF, STL, CAD, fit template and profile</small>

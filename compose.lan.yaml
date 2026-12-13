@@ -1,0 +1,4 @@
+services:
+  studio:
+    ports:
+      - "${FM1_LAN_IP:?Set FM1_LAN_IP to the local IPv4 address of this computer}:${FM1_PORT:-18769}:18769"

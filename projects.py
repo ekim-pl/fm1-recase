@@ -21,6 +21,7 @@ class Backend:
 
 ORCA = Backend("OrcaSlicer", "/opt/orca/AppRun", Path("/opt/orca/resources/profiles"))
 SNAP = Backend("Snapmaker Orca", "/opt/snapmaker/AppRun", Path("/opt/snapmaker/resources/profiles"))
+FULL = Backend("FullSpectrum", "/opt/fullspectrum/AppRun", Path("/opt/fullspectrum/resources/profiles"))
 NEXT = Backend("Anycubic Slicer Next", "/usr/bin/AnycubicSlicerNext",
                Path("/usr/share/AnycubicSlicerNext/resources/profiles"))
 PRINTERS = {
@@ -55,9 +56,9 @@ def preset(root, vendor, kind, name, parents=()):
 
 
 def profiles(target, material):
-    if target not in TARGETS or material not in MATERIALS:
+    if (target not in TARGETS and target != "full-u1") or material not in MATERIALS:
         raise ValueError("Choose a supported printer and material.")
-    backend = TARGETS[target]
+    backend = FULL if target == "full-u1" else TARGETS[target]
     printer = target.split("-")[1]
     _, vendor, machine, bed = PRINTERS[printer]
     process = f"0.20mm Standard @{machine}"
@@ -70,7 +71,7 @@ def profiles(target, material):
         filament = f"Anycubic {material} @{machine}"
     elif printer == "artisan":
         filament = f"Snapmaker Dual {material}" if backend == ORCA else f"Snapmaker {material} @Dual"
-    elif backend == SNAP:
+    elif backend in (SNAP, FULL):
         filament = f"Generic {material}"
     else:
         library, filament = "OrcaFilamentLibrary", f"Generic {material} @System"
@@ -81,7 +82,7 @@ def profiles(target, material):
     }
     if data["filament"].get("filament_type") != [material]:
         raise ValueError("Unexpected filament in system preset.")
-    if target == "snap-u1":
+    if target in ("snap-u1", "full-u1"):
         # The Snapmaker CLI needs defaults omitted in its U1 preset.
         data["process"] = dict(brim_type="no_brim", curr_bed_type="Textured PEI Plate",
                                nozzle_diameter=["0.4"]*4, support_remove_small_overhang="1") | data["process"]
