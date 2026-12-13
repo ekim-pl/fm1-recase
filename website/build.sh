@@ -18,27 +18,21 @@ MD.options["html"] = True
 MD.enable(["html_block", "html_inline"])
 build(Path("website"), output)
 
-globe_script = "https://cdn.gtranslate.net/widgets/latest/globe.js"
-language_switch = (
-    '    <nav class="languages" aria-label="Choose language">\n'
-    '      <div class="gtranslate_wrapper notranslate" translate="no" data-preferred=""></div>\n'
-    '      <span class="translation-help">Use your browser’s Translate option</span>\n'
-    '    </nav>\n'
-)
-
 for page in output.glob("*.html"):
     html = page.read_text(encoding="utf-8")
     head = (
         f'  <link rel="canonical" href="{page.name}">\n'
         '  <link rel="stylesheet" href="assets/layout.css">\n'
-        '  <script defer src="assets/translate.js"></script>\n'
-        f'  <script defer src="{globe_script}"></script>\n'
         '</head>'
     )
     html = html.replace("</head>", head, 1)
-    html = html.replace('    <a class="repo"', language_switch + '    <a class="repo"', 1)
-    html = html.replace('class="brand"', 'class="brand" translate="no"', 1)
-    html = html.replace('class="signature"', 'class="signature" translate="no"', 1)
+    html, count = re.subn(
+        r'(?m)^    (<div class="gtranslate_wrapper[^\n]+)$',
+        r'    <nav class="languages" aria-label="Choose language">\1</nav>',
+        html,
+    )
+    if count != 1:
+        raise ValueError(f"Unexpected language control in {page}")
     html = re.sub(
         r'<(pre|code)( class="[^"]+")?>',
         lambda tag: f'<{tag[1]} translate="no"{tag[2] or ""}>',

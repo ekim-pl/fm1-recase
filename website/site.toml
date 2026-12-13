@@ -3,6 +3,7 @@ repository = "https://github.com/ekim-pl/fm1-recase"
 logo = "mark.svg"
 favicon = "mark.svg"
 default_language = "en"
+translation_protected_pattern = '\b(?:(?:M-VAVE )?FM-1(?: Recase)?|M-VAVE|Case Studio|OpenSCAD|OrcaSlicer|Snapmaker (?:Orca|U1|Artisan)|Anycubic (?:Kobra S1|Slicer Next))\b'
 
 [theme]
 scheme = "light"
