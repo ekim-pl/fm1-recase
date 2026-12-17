@@ -58,7 +58,7 @@ Open [Case Studio](http://127.0.0.1:18769). Use `py -3` on Windows. The standard
 ## Configure and export
 
 1. Open **Dimensions** and adjust the shell or component measurements. Click **Rebuild preview**.
-2. Use **Assembly** to see the case with its keys, buttons, knobs, and display. **Exploded** separates the two printed parts, **Interior** isolates the base, and **Upper shell** isolates the top. WebGL 2 enables interactive rotation and zoom. Other browsers show default reference renders.
+2. Use **Assembly** to see the FM-1 with its controls and TPU feet. **Exploded** separates the shell halves and the four feet, **Interior** isolates the base, and **Upper shell** isolates the top. WebGL 2 enables interactive rotation and zoom. Other browsers show default reference renders.
 3. Save a JSON profile to reproduce the variant. Missing settings in a loaded profile take their default values. Saved profiles and SVG dimensions use millimeters.
 4. Open **Print files**. Choose **Universal** for a generic 3MF, or select a printer and material for a slicer-specific project. **Complete package (.zip)** includes the universal files, optional foot STL, configured OpenSCAD source, generator, and fit guide. With a printer selected it also includes the matching 3MF.
 

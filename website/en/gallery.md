@@ -4,11 +4,11 @@ These renders show the default case and the controls in the assembled preview.
 
 <ul class="gallery-grid">
   <li><a href="assets/views/parts.png">
-    <img src="assets/views/parts.png" width="1280" height="920" alt="Upper shell and recessed base separated for inspection">
+    <img src="assets/views/parts.png" width="1280" height="920" alt="Upper shell, recessed base, and four TPU feet separated for inspection">
     <span>Exploded</span>
   </a></li>
   <li><a href="assets/views/front.png">
-    <img src="assets/views/front.png" width="1050" height="680" alt="Assembled FM-1 with its keyboard, buttons, knobs, and display">
+    <img src="assets/views/front.png" width="1050" height="680" alt="Assembled FM-1 with controls and fitted TPU feet">
     <span>Assembled</span>
   </a></li>
   <li><a href="assets/views/inside.png">

@@ -1,8 +1,10 @@
 import * as T from './vendor/three.module.min.js';
 import {previewControls} from './controls.js';
 
-const angles = {front:[19,49], parts:[20,34], inside:[-17,63], top:[202,45]};
+const angles = {front:[19,11], parts:[20,20], inside:[-17,63], top:[202,45]};
 const degrees = Math.PI / 180;
+const shellSeparation = 34;
+const footSeparation = 39;
 
 function readSTL(bytes) {
   const view = new DataView(bytes);
@@ -66,11 +68,13 @@ export function viewer(colors) {
     materials[part] = new T.MeshStandardMaterial({color,roughness:.72});
   }
 
+  const footMaterial = new T.MeshStandardMaterial({color:'#283139',roughness:.88});
+
   function draw() {
     if (!profile || !canvas.clientWidth) return;
     const aspect = canvas.clientWidth / canvas.clientHeight;
     const center = {
-      parts: profile.height/2+14,
+      parts: (profile.height+shellSeparation-profile.foot_h-footSeparation)/2,
       inside: 3,
       front: profile.height/2+3,
       top: (profile.height+profile.seam)/2
@@ -93,7 +97,7 @@ export function viewer(colors) {
     zoom = 1;
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view===name));
     if (!profile) return;
-    const p = profile, d = name==='parts' ? 34 : 0;
+    const p = profile, d = name==='parts' ? shellSeparation : 0;
     const base = model.getObjectByName('base');
     base.visible = name!=='top';
     base.position.set(0,-p.depth/2,0);
@@ -102,16 +106,33 @@ export function viewer(colors) {
     top.position.set(0,p.depth/2,p.height+d);
     top.rotation.x = Math.PI;
     model.getObjectByName('controls').visible = name==='front';
-    plane.position.z = (name==='top' ? p.seam : 0)-.05;
+    const feet = model.getObjectByName('feet');
+    feet.visible = name==='front' || name==='parts';
+    feet.position.z = name==='parts' ? -footSeparation : 0;
+    const floor = feet.visible ? feet.position.z-p.foot_h : name==='top' ? p.seam : 0;
+    plane.position.z = floor-.05;
     draw();
   }
 
   async function load(id, params) {
     const next = new T.Group();
-    await Promise.all(Object.keys(colors).map(async part=>{
+    await Promise.all([...Object.keys(colors),'foot'].map(async part=>{
       const response = await fetch('/models/'+id+'/'+part+'.stl');
       if(!response.ok) throw Error('Unable to load '+part+'.stl');
       const geometry = readSTL(await response.arrayBuffer());
+      if(part==='foot'){
+        const feet = new T.Group();
+        feet.name = 'feet';
+        for(const [x,y] of params.feet){
+          const mesh = new T.Mesh(geometry,footMaterial);
+          mesh.position.set(x,y-params.depth/2,params.foot_seat-params.foot_tape);
+          mesh.rotation.x = Math.PI;
+          mesh.castShadow = mesh.receiveShadow = true;
+          feet.add(mesh);
+        }
+        next.add(feet);
+        return;
+      }
       const uvResponse=await fetch('/models/'+id+'/'+part+'.uv');
       if(!uvResponse.ok)throw Error('Unable to load artwork coordinates');
       const uv=new Float32Array(await uvResponse.arrayBuffer());
