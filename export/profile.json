@@ -178,6 +178,8 @@
   ],
   "foot_d": 13.6,
   "foot_seat": 1.0,
+  "foot_h": 2.9,
+  "foot_tape": 0.15,
   "speaker": [
     -57.9,
     34

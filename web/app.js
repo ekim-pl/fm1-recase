@@ -19,14 +19,14 @@ document.querySelectorAll('i[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.
 
 const groups = {
   'Shell & fit': {width:'Width',depth:'Depth',height:'Body height',corner:'Corner radius',wall:'Wall thickness',face:'Face thickness',seam:'Split height',gap:'Opening clearance per side',fit:'Rim clearance per side',front_clips:'Front clips'},
-  'Base & pad recesses': {floor_t:'Inner floor height',dish:'Underside recess',foot_d:'Pad diameter',foot_seat:'Pad recess depth',feet:'Pad centers'},
+  'Base & TPU feet': {floor_t:'Inner floor height',dish:'Underside recess',foot_d:'Foot diameter',foot_seat:'Foot recess depth',foot_h:'Installed foot height',foot_tape:'Foot adhesive thickness',feet:'Foot centers'},
   'Battery': {battery_guides:'Positioning guides',battery_gap:'Side clearance',tape:'Tape thickness',battery:'Battery pack'},
   'Speaker': {speaker_mount:'Speaker mount',speaker_d:'Basket diameter',speaker_h:'Speaker height',speaker_rise:'Rim support height',grille_d:'Grille diameter',lug_pilot:'Mounting hole diameter',speaker:'Center',lug:'Ear offset'},
   'PCB & screws': {pcb_w:'PCB width',pcb_d:'PCB depth',pcb_t:'PCB thickness',pcb_y:'Center Y',pcb_z:'Bottom Z',post_d:'Top post diameter',base_post_d:'Base post diameter',pilot:'Pilot diameter',through:'Through hole diameter',head:'Head diameter',head_depth:'Head recess depth',mounts:'Screw centers'},
   'Front panel': {knob_d:'Knob opening',glass_seat:'Lens recess',screen_d:'Display window',glass:'Lens',keys:'Keyboard',oct:'Octave buttons',pads:'Function buttons',knobs:'Knob centers'},
   'Rear ports': {audio:'Audio',midi:'MIDI',usb:'USB-C',power:'Power switch',led:'LED'}
 };
-const legacyFields=new Set(['port_x','port_width','port_top','insert_t','foot_h','foot_tape']);
+const legacyFields=new Set(['port_x','port_width','port_top','insert_t']);
 const colors={top:'#e7e6d9',base:'#38525a'};
 const names={top:'Upper shell',base:'Recessed base'};
 const preview=viewer(colors);
@@ -161,6 +161,7 @@ function format(){
     artwork:['Download artwork',names[part]+' · OBJ, MTL and PNG'],
     zip:['Download ZIP',native?'Printer project, universal files, CAD and profile':'3MF, STL, CAD, fit template and profile'],
     project:['Download 3MF',native?'One plate · 0.4 mm nozzle · review before slicing':'One plate · 2 parts · no machine preset'],
+    'foot.stl':['Download STL','Optional TPU foot · print 4 copies'],
     'FM1.svg':['Download SVG','Print at 100% and check the 50 mm line']
   }[kind]||['Download STL','Single part · coordinates in millimeters'];
   $('download').firstChild.textContent=title;

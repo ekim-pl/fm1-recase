@@ -1,9 +1,9 @@
 # Configure the enclosure
 
-1. Open **Dimensions** in Case Studio. Adjust the shell, pad recesses, battery, speaker, electronics or connectors for your FM-1.
+1. Open **Dimensions** in Case Studio. Adjust the shell, TPU foot dimensions, battery, speaker, electronics or connectors for your FM-1.
 2. Click **Rebuild preview**. In **Assembly**, inspect the complete FM-1 with its keys, buttons, knobs, and display. **Exploded** separates the two printed parts. **Interior** isolates the base, and **Upper shell** shows the top and the port openings. Drag or use the arrow keys to rotate in WebGL 2. The fallback renders show the default case.
 3. Save your profile as JSON. Load a full or partial profile to reopen the variant. Missing fields take their default values. The display can switch to inches, while saved measurements and templates use millimeters.
-4. Open **Print files**. Select **Run interference check** to check the two shell halves and simplified PCB, battery and speaker volumes. Custom builds and interference checks can take several minutes.
+4. Open **Print files**. Select **Run interference check** to check the two shell halves, optional feet, and simplified PCB, battery, and speaker volumes. Custom builds and interference checks can take several minutes.
 
 The default body measures 161.5 × 96.5 × 18.7 mm, excluding the knobs. With the keys facing you, X increases to the right from the center, Y increases from the front toward the ports, and Z increases from the bottom rim.
 

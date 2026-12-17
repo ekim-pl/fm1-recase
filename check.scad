@@ -13,3 +13,8 @@ if(speaker_mount)intersection(){
     pin(speaker,speaker_d,floor_t+speaker_rise+0.01,speaker_h-0.01);
     union(){base();battery_space();}
 }
+intersection(){
+    base();
+    union()for(p=feet)translate([p.x,p.y,foot_seat-foot_tape-0.01])
+        rotate([180,0,0])foot();
+}

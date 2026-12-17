@@ -19,11 +19,21 @@ class ExportTest(unittest.TestCase):
         params = json.loads((FOLDER / "profile.json").read_text())
         self.assertEqual(params.keys(), generate.DEFAULTS.keys())
         self.assertEqual(generate.configure(params)[0], params)
-        self.assertEqual(generate.configure(params | {"insert_t": 1.65, "foot_h": 2.9})[0], params)
+        self.assertEqual(generate.configure(params | {"insert_t": 1.65})[0], params)
         with self.assertRaises(ValueError):
             generate.configure({"screw": 2})
         with self.assertRaises(ValueError):
             generate.configure({"mounts": [[1, 2]]})
+
+    def test_tpu_foot(self):
+        p = json.loads((FOLDER / "profile.json").read_text())
+        foot = trimesh.load_mesh(FOLDER / "foot.stl")
+        self.assertTrue(foot.is_volume)
+        self.assertEqual(len(foot.split(only_watertight=False)), 1)
+        np.testing.assert_allclose(foot.extents, [
+            p["foot_d"], p["foot_d"], p["foot_h"]+p["foot_seat"]-p["foot_tape"]
+        ], atol=1e-4)
+        self.assertAlmostEqual(foot.bounds[0, 2], 0)
 
     def test_rear_ports(self):
         p = json.loads((FOLDER / "profile.json").read_text())

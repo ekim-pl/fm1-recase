@@ -1,6 +1,6 @@
 // M-VAVE FM-1 | mm. X=0 at the center, Y=0 at the keys, +Y toward the ports.
 // Z=0 at the bottom rim without feet. Each exported part rests on Z=0.
-part = "assembly"; // [assembly,exploded,top,base,layout]
+part = "assembly"; // [assembly,exploded,top,base,foot,layout]
 
 /* [Shell] */
 width = 161.5;
@@ -52,8 +52,10 @@ power = [-44.8,9.5,8,5,2.5];
 led = [-51.6,9.5,1.5,1.5,0.75];
 /* [Base] */
 feet = [[-67.8,14.1],[67.8,14.1],[-67.0,82.0],[67.0,82.0]];
-foot_d = 13.6;
-foot_seat = 1.0; // Recess depth for optional adhesive pads
+foot_d = 13.6; // TPU foot diameter before clearance in the recess
+foot_seat = 1.0; // Recess depth for optional feet
+foot_h = 2.9; // Installed foot height below the rim
+foot_tape = 0.15; // Thickness of the adhesive layer
 speaker = [-57.9,34];
 speaker_d = 31.6; // Basket diameter
 speaker_h = 7; // Height for clearance checks
@@ -68,12 +70,15 @@ e=0.02;
 pcb_top=pcb_z+pcb_t;
 lip=1.15;
 lip_h=1.45;
+foot_chamfer=0.8;
+foot_print_h=foot_h+foot_seat-foot_tape;
 controls=[keys,oct,pads,glass];
 ports=[audio,midi,usb,power,led];
 function clearance(p,b) = norm([max(0,abs(p.x-b[0])-b[2]/2+b[4]),max(0,abs(p.y-b[1])-b[3]/2+b[4])])-b[4];
 
 assert(fit>=0.1 && fit<=0.3 && gap>=0 && gap<=0.6);
 assert(wall>=1.4 && corner>wall+fit+lip && 2*corner<min(width,depth));
+assert(foot_d>2*foot_chamfer && foot_h>0 && foot_tape>=0 && foot_print_h>foot_chamfer);
 assert(foot_seat>=0 && floor_t-foot_seat>=1 && seam>=floor_t+0.9);
 assert(dish>=0 && floor_t-dish>=1.15 && head_depth>=dish+1.4);
 assert(pcb_z>head_depth+1.5 && pcb_top<height-face-2 && pcb_t>0);
@@ -204,6 +209,11 @@ module bowl_section(t){
 module bowl(){
     for(i=[0:7])hull(){bowl_section(i/8);bowl_section((i+1)/8);}
 }
+module foot(){
+    r=foot_d/2;
+    rotate_extrude()polygon([[0,0],[r,0],[r,foot_print_h-foot_chamfer],
+                            [r-foot_chamfer,foot_print_h],[0,foot_print_h]]);
+}
 module base(){
     difference(){
         union(){
@@ -235,6 +245,7 @@ module base(){
 module printed_top(){translate([0,depth,height])rotate([180,0,0])top();}
 if(part=="top")printed_top();
 else if(part=="base")base();
+else if(part=="foot")foot();
 else if(part=="layout"){
     base();
     translate([0,depth+7,0])printed_top();

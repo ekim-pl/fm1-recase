@@ -19,10 +19,13 @@ FM-1 Recase is a parametric replacement enclosure for the original M-VAVE FM-1 e
 | [FM1.3mf](export/FM1.3mf) | Both parts on one plate in a universal, unsliced project |
 | [top.stl](export/top.stl) | Upper shell with integrated rear ports |
 | [base.stl](export/base.stl) | Recessed base |
+| [foot.stl](export/foot.stl) | Optional TPU foot. Print four copies. |
 | [FM1.svg](export/FM1.svg) | 1:1 A4 fit template with front and rear openings and the six screw centers |
 | [profile.json](export/profile.json) | Dimensions used for these exports |
 
 The prototype body measures **161.5 × 96.5 × 18.7 mm**, excluding the controls. Print the fit template at **100% / Actual Size** and check its 50 mm scale bar. Compare the openings and screw centers with your unit before printing. Dry-fit the PCB in the printed upper shell before closing the case. [Fit and measurement guide](FIT.md)
+
+For the optional feet, slice the foot STL separately using your printer’s TPU profile. Print four copies with the wide, flat face on the bed. Bond that face into the recesses in the base. The default foot is Ø13.6 × 3.75 mm and sits 2.9 mm below the rim with a 0.15 mm adhesive layer.
 
 ## Run Case Studio
 
@@ -57,7 +60,7 @@ Open [Case Studio](http://127.0.0.1:18769). Use `py -3` on Windows. The standard
 1. Open **Dimensions** and adjust the shell or component measurements. Click **Rebuild preview**.
 2. Use **Assembly** to see the case with its keys, buttons, knobs, and display. **Exploded** separates the two printed parts, **Interior** isolates the base, and **Upper shell** isolates the top. WebGL 2 enables interactive rotation and zoom. Other browsers show default reference renders.
 3. Save a JSON profile to reproduce the variant. Missing settings in a loaded profile take their default values. Saved profiles and SVG dimensions use millimeters.
-4. Open **Print files**. Choose **Universal** for a generic 3MF, or select a printer and material for a slicer-specific project. **Complete package (.zip)** includes the universal files, configured OpenSCAD source, generator, and fit guide. With a printer selected it also includes the matching 3MF.
+4. Open **Print files**. Choose **Universal** for a generic 3MF, or select a printer and material for a slicer-specific project. **Complete package (.zip)** includes the universal files, optional foot STL, configured OpenSCAD source, generator, and fit guide. With a printer selected it also includes the matching 3MF.
 
 | Bundled slicer | Printer presets |
 | --- | --- |
@@ -82,7 +85,7 @@ python3 generate.py --out variant --check
 python3 generate.py --profile export/profile.json --set dish=0.65 --out variant --check
 ```
 
-The generator writes two STLs, a universal 3MF, an A4 SVG, and the effective JSON profile. `--set KEY=JSON` overrides a profile value. Use `--openscad` to supply a different executable. Without `--out`, the generator writes to `export/` and replaces the bundled defaults.
+The generator writes STLs for both shell halves and the optional TPU foot, a universal 3MF, an A4 SVG, and the effective JSON profile. `--set KEY=JSON` overrides a profile value. Use `--openscad` to supply a different executable. Without `--out`, the generator writes to `export/` and replaces the bundled defaults.
 
 ## Development
 

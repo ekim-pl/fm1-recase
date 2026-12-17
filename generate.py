@@ -14,7 +14,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 PARTS = ("base", "top")
-LEGACY_FIELDS = {"port_x", "port_width", "port_top", "insert_t", "foot_h", "foot_tape"}
+STL_PARTS = (*PARTS, "foot")
+LEGACY_FIELDS = {"port_x", "port_width", "port_top", "insert_t"}
 SOURCE = (HERE / "fm1.scad").read_text(encoding="utf-8")
 FIELDS = re.compile(r"^(\w+) = ([^;\n]+);", re.M)
 DEFAULTS = {k: json.loads(v) for k, v in FIELDS.findall(SOURCE.split("/* [Hidden]")[0])
@@ -186,7 +187,7 @@ def generate(out, changes, executable, check):
                 raise ValueError(f"{part}\n{run.stderr}")
 
         with ThreadPoolExecutor(max_workers=3) as pool:
-            list(pool.map(render, PARTS))
+            list(pool.map(render, STL_PARTS))
         if check:
             render("check")
             vertices, _ = load_stl(stage / "check.stl")
@@ -195,7 +196,7 @@ def generate(out, changes, executable, check):
         write_3mf(stage)
         template(params, stage / "FM1.svg")
         (stage / "profile.json").write_text(json.dumps(params, indent=2)+"\n", encoding="utf-8")
-        for name in ["FM1.3mf", "FM1.svg", "profile.json", *(n+".stl" for n in PARTS)]:
+        for name in ["FM1.3mf", "FM1.svg", "profile.json", *(n+".stl" for n in STL_PARTS)]:
             (stage / name).replace(out / name)
 
 

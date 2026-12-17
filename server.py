@@ -24,7 +24,7 @@ import projects
 import surface
 
 ROOT = generate.HERE
-EXPORTS = ("FM1.3mf", "FM1.svg", "profile.json", *(n+".stl" for n in generate.PARTS))
+EXPORTS = ("FM1.3mf", "FM1.svg", "profile.json", *(n+".stl" for n in generate.STL_PARTS))
 STATIC = {"/": ROOT/"web/index.html", "/guide": ROOT/"README.md", "/fit": ROOT/"FIT.md"}
 for directory in ("web", "views"):
     for file in (ROOT/directory).rglob("*"):

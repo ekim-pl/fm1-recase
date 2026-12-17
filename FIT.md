@@ -18,13 +18,19 @@ The body is **161.5 × 96.5 × 18.7 mm**, excluding the knobs. With the keyboard
 | Rear ports | The five openings are part of the upper shell. Each uses `[X, Z, width, height, radius]` with 0.25 mm clearance per side. During the dry fit, align the rear connectors with their openings before seating the board on its posts. Keep load off the power switch. |
 | Speaker | The ring and two screw tabs replace the stock twist lock. The estimated 31.6 mm diameter, 7 mm tall basket leaves 0.4 mm to the PCB plane. Measure the mounting ears and wire routing. The tab pilots are approximately 1.6 mm deep. |
 | Battery | The profile uses `[X, Y, width, depth, height]`. Include the wrapper, seams and leads in your measurements. The default 64 × 40 × 7.5 mm envelope and 0.25 mm tape leave 0.55 mm to the PCB plane. The guides allow 0.6 mm per side and leave the corners open for wires. Check alignment if the battery remains on the PCB, and disable the guides if needed. Verify that the shell closes without compressing the pack. |
-| Base | The 0.85 mm underside recess leaves 1.35 mm of material in the center. Four 14.1 mm diameter, 1 mm deep recesses accept optional adhesive pads. |
+| Base | The 0.85 mm underside recess leaves 1.35 mm of material in the center. Four 14.1 mm diameter, 1 mm deep recesses accept optional TPU feet or adhesive pads. |
+
+## Optional TPU feet
+
+Print four copies of the [foot STL](export/foot.stl) separately in TPU with the wide face on the bed. Bond that face into each recess, with the chamfer facing the table. The 13.6 mm foot has 0.25 mm clearance per side in the default recess. Its printed height is 3.75 mm, and a 0.15 mm adhesive layer gives 2.9 mm of protrusion below the rim.
+
+Set **Installed foot height** and **Foot adhesive thickness** under **Base & TPU feet** for a custom fit. Download **Optional TPU foot** under **Individual STL** to apply those settings. The 3MF projects contain the two shell halves.
 
 ## Review the print
 
 The default universal layout occupies about **161.5 × 200 mm** before margins. The base rests on its rim and the flat rings around the pad recesses, with the center starting 0.85 mm above the bed. Inspect supports under the recessed floor and grille, as well as bridges at the glass ledge and rear port openings. Set the underside recess to 0 for a flat trial and check the front clips before assembly.
 
-The optional interference check compares static solids at a 0.01 mm numerical tolerance. It covers both shell halves and simplified PCB, battery and speaker envelopes. Insertion paths, individual electronics, cables, fastener loads and clip flex require a physical fit check. A physical test print, complete minimum-wall analysis and independent self-intersection check remain unverified. Review the layer preview for your own machine and settings.
+The optional interference check compares static solids at a 0.01 mm numerical tolerance. It covers both shell halves, the optional feet, and simplified PCB, battery, and speaker envelopes. Insertion paths, individual electronics, cables, fastener loads and clip flex require a physical fit check. A physical test print, complete minimum-wall analysis and independent self-intersection check remain unverified. Review the layer preview for your own machine and settings.
 
 ## Measurement sources
 

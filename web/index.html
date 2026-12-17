@@ -57,7 +57,7 @@
           <option value="zip">Complete package (.zip)</option>
           <option value="artwork">Shell artwork · Textured OBJ (.zip)</option>
           <option value="project">3MF project</option>
-          <optgroup label="Individual STL"><option value="top.stl">Upper shell</option><option value="base.stl">Recessed base</option></optgroup>
+          <optgroup label="Individual STL"><option value="top.stl">Upper shell</option><option value="base.stl">Recessed base</option><option value="foot.stl">Optional TPU foot</option></optgroup>
           <option value="FM1.svg">Fit template · 1:1 (.svg)</option>
         </select></label>
         <section id="art" hidden>
@@ -106,7 +106,7 @@
           <button id="clearArt">Clear image</button>
           <p class="muted" id="objHelp">Extract all three files together. Open the OBJ in FullSpectrum and assign filaments there. Standard exports omit artwork.</p>
         </section>
-        <label class="check"><input type="checkbox" id="check">Run interference check<i title="Checks both shell halves and simplified PCB, speaker and battery volumes. This takes additional time." data-icon="info"></i></label>
+        <label class="check"><input type="checkbox" id="check">Run interference check<i title="Checks both shell halves, the optional feet, and simplified PCB, speaker, and battery volumes. This takes additional time." data-icon="info"></i></label>
         <button id="download" class="primary" disabled>Download ZIP<i data-icon="download"></i></button>
         <small id="contents">3MF, STL, CAD, fit template and profile</small>
         <section class="colors">

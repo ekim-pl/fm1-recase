@@ -46,7 +46,7 @@ class StudioTest(unittest.TestCase):
             self.assertIn(b"FIT TEMPLATE", archive.read("FM1.svg"))
             self.assertEqual(archive.read("web/mark.svg"), urlopen(self.base+"/web/mark.svg").read())
             self.assertIn(b"module base()", archive.read("fm1.scad"))
-        for part in generate.PARTS:
+        for part in generate.STL_PARTS:
             name = part + ".stl"
             mesh = self.post("/api/download", {"format":name})
             self.assertEqual(mesh, urlopen(self.base+"/models/default/"+name).read())
