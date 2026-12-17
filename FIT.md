@@ -22,9 +22,9 @@ The body is **161.5 × 96.5 × 18.7 mm**, excluding the knobs. With the keyboard
 
 ## Review the print
 
-The default universal layout occupies about **161.5 × 200 mm** before margins. The base rests on its rim and foot pads, with the center starting 0.85 mm above the bed. Inspect supports under the recessed floor and grille, as well as bridges at the glass ledge and rear port openings. Set the underside recess to 0 for a flat trial and check the front clips before assembly.
+The default universal layout occupies about **161.5 × 200 mm** before margins. The base rests on its rim and the flat rings around the pad recesses, with the center starting 0.85 mm above the bed. Inspect supports under the recessed floor and grille, as well as bridges at the glass ledge and rear port openings. Set the underside recess to 0 for a flat trial and check the front clips before assembly.
 
-The optional interference check compares static solids at a 0.01 mm numerical tolerance. It covers both shell halves and simplified PCB, battery and speaker envelopes. Insertion paths, individual electronics, cables, fastener loads and clip flex require a physical fit check. A physical test print, complete minimum-wall analysis, independent self-intersection check and machine-specific slicing remain unverified.
+The optional interference check compares static solids at a 0.01 mm numerical tolerance. It covers both shell halves and simplified PCB, battery and speaker envelopes. Insertion paths, individual electronics, cables, fastener loads and clip flex require a physical fit check. A physical test print, complete minimum-wall analysis and independent self-intersection check remain unverified. Review the layer preview for your own machine and settings.
 
 ## Measurement sources
 

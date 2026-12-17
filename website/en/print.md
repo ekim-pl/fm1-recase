@@ -4,7 +4,7 @@
 
 - [Universal 3MF](assets/downloads/FM1.3mf) contains both shell halves.
 - Print one [upper shell with integrated rear ports](assets/downloads/top.stl) and one [base](assets/downloads/base.stl) if you use the STL files.
-- The [A4 fit template](assets/downloads/FM1.svg) shows the panel openings and screw centers at 1:1 scale.
+- The [A4 fit template](assets/downloads/FM1.svg) shows the front and rear openings and screw centers at 1:1 scale.
 - The [profile JSON](assets/downloads/profile.json) contains the dimensions used for these files.
 
 ## Check the fit and print
@@ -16,10 +16,10 @@
 
 ## Export a custom project
 
-Choose **Universal** for a generic 3MF, or select a printer and material for a printer-specific project. Both exports contain the upper shell and base on one plate.
+In Case Studio, open **Print files** and select **3MF project**. Choose **Universal** for a generic 3MF, or use **Printer & slicer** and **Material** to build a project with a printer preset. Both exports contain the upper shell and base on one plate.
 
 - **OrcaSlicer** supports Generic Marlin, Anycubic Kobra S1, Snapmaker U1 and Snapmaker Artisan.
 - **Snapmaker Orca** supports Snapmaker U1 and Snapmaker Artisan.
 - **Anycubic Slicer Next** supports Anycubic Kobra S1.
 
-The printer profiles support PLA and PETG for a 0.4 mm nozzle. Open the unsliced 3MF in its slicer, review the layer preview and export G-code there. For a reproducible build, download the ZIP with the corresponding CAD source, profile, template and print files.
+The Docker image includes these slicers. A host installation lists a target when the corresponding slicer and stock presets are available. Printer profiles support PLA and PETG for a 0.4 mm nozzle. Open the unsliced 3MF in its slicer, review the layer preview and export G-code there. For a reproducible build, download the ZIP with the corresponding CAD source, profile, template and print files.

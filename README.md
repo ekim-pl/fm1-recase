@@ -1,106 +1,98 @@
 # <img src="web/mark.svg" width="36" height="36" alt="" align="absmiddle"> FM-1 Recase
 
-[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](#run-with-docker)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](#run-case-studio)
 [![OpenSCAD](https://img.shields.io/badge/CAD-OpenSCAD-F9D72C?logo=openscad&logoColor=black)](fm1.scad)
-[![Export formats](https://img.shields.io/badge/Exports-STL%20%7C%203MF%20%7C%20SVG-536DFE)](#configure-and-export)
+[![Print files](https://img.shields.io/badge/Print%20files-STL%20%7C%203MF%20%7C%20SVG-536DFE)](#default-print-files)
 
-A parametric, 3D-printable replacement shell for the original M-VAVE FM-1 electronics. Case Studio is a local browser configurator for adjusting dimensions, inspecting the enclosure in 3D, and exporting printable parts or unsliced slicer projects.
+FM-1 Recase is a parametric replacement enclosure for the original M-VAVE FM-1 electronics. It prints in two parts. The upper shell includes the rear port openings, and the recessed base includes the PCB mounts, battery guides, speaker grille, and recesses for optional adhesive pads.
 
-[Project website](https://ekim-pl.github.io/fm1-recase/) · [Polska wersja](https://ekim-pl.github.io/fm1-recase/pl/) · [Quick start](#quick-start) · [Fit guide](FIT.md) · [Default print files](export/)
+[Project website](https://ekim-pl.github.io/fm1-recase/) · [Fit guide](FIT.md) · [OpenSCAD source](fm1.scad)
 
-![FM-1 Recase poster showing the upper shell with integrated rear ports and recessed base in an exploded view](website/assets/fm1-recase-poster.webp)
+![FM-1 Recase poster with the upper shell and recessed base shown apart](website/assets/fm1-recase-poster.webp)
 
-**Prototype.** The default enclosure body is 161.5 × 96.5 × 18.7 mm, excluding the knobs. Check the fit on your own FM-1 before printing the full case or moving the electronics. Start with the [1:1 A4 fit template](export/FM1.svg) to check the front and rear openings.
+[Assembled FM-1](views/front.png) · [Exploded](views/parts.png) · [Interior](views/inside.png) · [Upper shell](views/top.png)
 
-[Assembled](views/front.png) · [Exploded](views/parts.png) · [Interior](views/inside.png) · [Rear ports](views/rear.png) · [Underside](views/under.png)
+## Default print files
 
-## Quick start
+| File | Contents |
+| --- | --- |
+| [FM1.3mf](export/FM1.3mf) | Both parts on one plate in a universal, unsliced project |
+| [top.stl](export/top.stl) | Upper shell with integrated rear ports |
+| [base.stl](export/base.stl) | Recessed base |
+| [FM1.svg](export/FM1.svg) | 1:1 A4 fit template with front and rear openings and the six screw centers |
+| [profile.json](export/profile.json) | Dimensions used for these exports |
 
-### Run with Docker
+The prototype body measures **161.5 × 96.5 × 18.7 mm**, excluding the controls. Print the fit template at **100% / Actual Size** and check its 50 mm scale bar. Compare the openings and screw centers with your unit before printing. Dry-fit the PCB in the printed upper shell before closing the case. [Fit and measurement guide](FIT.md)
 
-Install Docker Engine with Compose v2 or Docker Desktop in Linux container mode. Download the project from GitHub using **Code → Download ZIP** or clone it, then open a terminal in the folder containing `compose.yaml`.
+## Run Case Studio
+
+Case Studio is the local browser configurator and print file generator. GitHub Pages hosts the documentation and default downloads.
+
+### Docker Compose
+
+Install Docker Engine with Compose v2 or Docker Desktop in Linux container mode. Clone the project or download the ZIP from GitHub. Run the command below from the directory containing `compose.yaml`.
 
 ```sh
 docker compose up --build -d
 ```
 
-Open [Case Studio](http://127.0.0.1:18769). The first build downloads OpenSCAD and the bundled slicers for Linux amd64. ARM hosts need amd64 emulation. Compose binds the service to localhost.
+Open [Case Studio](http://127.0.0.1:18769). The first build downloads OpenSCAD and the bundled slicers for Linux amd64. ARM hosts need amd64 emulation.
 
-- Check startup with `docker compose ps` or follow the log with `docker compose logs -f studio`.
-- If port 18769 is busy, put `FM1_PORT=18770` in a local `.env` file next to `compose.yaml` and open [port 18770](http://127.0.0.1:18770) after restarting.
-- Save your profiles and downloads before stopping with `docker compose down`. The last ten custom builds are cached for the life of the server.
+Use `docker compose ps` to check the service or `docker compose logs -f studio` to follow its log. If port 18769 is busy, set `FM1_PORT=18770` in a local `.env` file and reopen the service on port 18770. Save your exports before stopping it with `docker compose down`.
 
-### Optional access from a trusted local network
+For trusted LAN access, set `FM1_LAN_IP` in `.env` to the host's local IPv4 address and run `docker compose -f compose.yaml -f compose.lan.yaml up --build -d`. Anyone who can reach that address can use the generator. Run `docker compose up -d` to return to localhost access.
 
-Set `FM1_LAN_IP` in your local `.env` file to this computer’s Wi-Fi or Ethernet IPv4 address. Run the following command to keep localhost access and also publish Case Studio on that address.
+### Python and OpenSCAD
 
-```sh
-docker compose -f compose.yaml -f compose.lan.yaml up --build -d
-```
-
-Open the configured address on port 18769 or your custom `FM1_PORT`. Anyone who can reach that address can use the generator without signing in. Run `docker compose up -d` to return to localhost only.
-
-### Run without Docker
-
-Install Python 3.10+ and OpenSCAD 2021.01 or newer. Put `openscad` on your PATH, then run this from the repository root. Generation uses the Python standard library.
+Install Python 3.10+ and OpenSCAD 2021.01 or later. Put `openscad` on your PATH and start Case Studio from the repository root.
 
 ```sh
 python3 server.py
 ```
 
-Open [Case Studio](http://127.0.0.1:18769) for universal exports. Printer-specific targets appear when the corresponding slicers and stock profiles are found at the Linux installation paths in [projects.py](projects.py). On Windows, use `py -3` in place of `python3`.
+Open [Case Studio](http://127.0.0.1:18769). Use `py -3` on Windows. The standard-library setup provides universal exports. A printer-specific option appears when Case Studio finds its slicer executable and preset directory. The Docker image includes these dependencies. [Slicer paths](projects.py)
 
 ## Configure and export
 
-1. Open **Dimensions** to adjust the shell, pad recesses, battery, speaker, electronics or connectors. Click **Rebuild preview**, then inspect the assembly with its knobs, keys, buttons and display. The exploded view shows the two printed parts. Choose **Interior** to inspect the base or **Upper shell** to isolate the top and its integrated port openings. Browsers without WebGL 2 display reference renders of the default profile.
-2. Save a profile to reproduce a variant. A full or partial JSON profile can be loaded. Missing dimensions use the defaults. The interface can display inches, while profiles and fit templates use millimeters.
-3. Under **Print files**, choose **Universal** for a generic 3MF or select a supported printer and material. Both exports place the upper shell and base on one plate.
-4. Choose a ZIP, 3MF, individual STL or 1:1 SVG. The ZIP includes the universal exports, configured OpenSCAD source, CLI generator, dimensions and fit guide. It also includes the printer-specific 3MF when selected.
+1. Open **Dimensions** and adjust the shell or component measurements. Click **Rebuild preview**.
+2. Use **Assembly** to see the case with its keys, buttons, knobs, and display. **Exploded** separates the two printed parts, **Interior** isolates the base, and **Upper shell** isolates the top. WebGL 2 enables interactive rotation and zoom. Other browsers show default reference renders.
+3. Save a JSON profile to reproduce the variant. Missing settings in a loaded profile take their default values. Saved profiles and SVG dimensions use millimeters.
+4. Open **Print files**. Choose **Universal** for a generic 3MF, or select a printer and material for a slicer-specific project. **Complete package (.zip)** includes the universal files, configured OpenSCAD source, generator, and fit guide. With a printer selected it also includes the matching 3MF.
 
-### Shell artwork and panel graphics
-
-In **Print files → Download format**, select **Shell artwork · FullSpectrum U1 (.3mf)** in Docker or **Shell artwork · Textured OBJ (.zip)**. Choose **Upper shell** or **Recessed base** under **Edit and export**. Each part keeps its own image, placement, colors and coverage while the page is open. WebGL 2 previews both designs together. Download each part separately.
-
-**Face and sides** wraps the image around the outer walls and rounded corners. **Face only** leaves the sides in the background color. With the keyboard edge at the bottom, view the top from above and the base from underneath. Choose PNG, JPEG or WebP up to 20 MiB. Fill, fit or repeat the image, then adjust scale and offsets. Transparent areas use the shell background. **Two colors** maps dark pixels and graphics to the ink color.
-
-For the upper shell, choose **Panel graphics → Outline** or **Studio** for knob labels, opening outlines and an editable project name below the screen. Studio adds dial marks and a name badge. Use the graphics alone or over a photo. They follow the preview dimensions independently of photo placement. Rebuild after dimension edits and check label clearance, especially with larger knobs or less space between the display and keyboard. **Save transparent PNG** saves just the graphics using the current layout and margins.
-
-**Native 3MF** uses the bundled FullSpectrum 0.9.14 CLI and Snapmaker U1 (0.4 mm nozzle, 0.20 mm layers). Choose PLA or PETG and set the colors of the loaded spools. Filament 1 is the shell background. Two-color mode uses filament 2 for dark areas. Full color uses a four-filament palette. The preview shows the source colors, which may differ from printed mixtures. The generator reopens and saves the project in FullSpectrum and checks the embedded image, triangle mapping, palette and plate. Open the resulting project in the matching FullSpectrum release to review the image map, tool assignments and first layers before printing. Regular slicers may ignore the image.
-
-**Textured OBJ** is also available without FullSpectrum installed. Extract the ZIP into one directory. Open `top.obj` or `base.obj` at 100% in [OrcaSlicer FullSpectrum](https://github.com/ratdoux/OrcaSlicer-FullSpectrum/releases) with the matching MTL and PNG beside it. Import the material texture as an image map, choose the printer, assign actual filaments and inspect the first layers before saving a project. The exterior faces down. Use this shell in place of the corresponding plain part.
-
-Both artwork formats contain only the selected part. Use the standard exports for the remaining parts. Ordinary ZIP, STL, 3MF and dimension profiles omit artwork. Keep your original image for further edits. The exported texture is up to 1536 pixels on its longest side, including a 5% background margin on each edge.
-
-| Slicer bundled in Docker | Printer presets |
+| Bundled slicer | Printer presets |
 | --- | --- |
-| OrcaSlicer 2.4.2 | Generic Marlin, Anycubic Kobra S1, Snapmaker U1, Snapmaker Artisan |
-| Snapmaker Orca FullSpectrum 0.9.14 | Snapmaker U1 (top or base artwork) |
+| OrcaSlicer 2.4.2 | Generic Marlin, Kobra S1, Snapmaker U1, Snapmaker Artisan |
 | Snapmaker Orca 2.4.1 | Snapmaker U1, Snapmaker Artisan |
-| Anycubic Slicer Next 2.0.0.6 | Anycubic Kobra S1 |
+| Anycubic Slicer Next 2.0.0.6 | Kobra S1 |
 
-Printer presets offer PLA and PETG for a 0.4 mm nozzle. The server checks the printer, filament, part counts, plate layout, and archive integrity, then reopens the project in its slicer. Review supports, placement and the layer preview in your slicer before generating G-code. Custom builds and the optional interference check can take several minutes.
+These projects use PLA or PETG and a 0.4 mm nozzle. Review bed placement, supports, and the layer preview in the selected slicer before generating G-code. Custom builds and the optional interference check can take several minutes.
+
+### Shell artwork
+
+Under **Download format**, choose **Shell artwork · Textured OBJ (.zip)** or **Shell artwork · FullSpectrum U1 (.3mf)**. Choose the upper shell or base, then apply an image to its face or wrap it around the sides. The upper shell also supports **Outline** and **Studio** panel graphics, with a transparent PNG export.
+
+The FullSpectrum U1 export uses the bundled FullSpectrum 0.9.14 CLI and provides an editable image map for the selected shell half. The textured OBJ ZIP contains an OBJ, MTL, and PNG. Keep those files together when opening the OBJ at 100% in FullSpectrum. Print the other half from a standard export or export its artwork separately. [Artwork controls and export details](website/en/configure.md#shell-artwork)
 
 ## Generate from the command line
 
-Open [fm1.scad](fm1.scad) in OpenSCAD to view the assembly, exploded model, print layout or an individual part. For repeatable exports, use [generate.py](generate.py).
+Open [fm1.scad](fm1.scad) in OpenSCAD to inspect the assembly, exploded view, individual parts, or print layout. Use the CLI to generate repeatable exports and optionally check the component envelopes for interference.
 
 ```sh
 python3 generate.py --out variant --check
-python3 generate.py --profile export/profile.json --set dish=0.65 --set foot_seat=0.8 --out variant --check
+python3 generate.py --profile export/profile.json --set dish=0.65 --out variant --check
 ```
 
-The CLI writes a generic 3MF, two STL files, an A4 SVG and the effective JSON profile. Print one upper shell and one base. Values passed with `--set` override the profile. Use `--openscad` to supply an absolute executable path if needed. If you omit `--out`, the generator writes to `export/` and replaces the bundled default files.
+The generator writes two STLs, a universal 3MF, an A4 SVG, and the effective JSON profile. `--set KEY=JSON` overrides a profile value. Use `--openscad` to supply a different executable. Without `--out`, the generator writes to `export/` and replaces the bundled defaults.
 
 ## Development
 
 ```sh
-python3 -m unittest test_server
 python3 -m pip install numpy trimesh networkx
-python3 test_export.py
+python3 -m unittest test_export test_server
 ```
 
-The HTTP tests cover profiles, caching, downloads and plate layout. The mesh tests independently check the bundled STL and 3MF geometry. See [website/BUILD.md](website/BUILD.md) for the documentation build and GitHub Pages setup.
+The tests cover the bundled meshes, rear openings, profiles, downloads, and plate layout. The FullSpectrum round-trip test requires the bundled CLI. [Build the documentation locally](website/BUILD.md)
 
 ## Credits
 
-FM-1 Recase is an independent project by **ekiM**. M-VAVE and FM-1 are names of their respective owner. See the [fit guide](FIT.md#measurement-sources) for measurement references. The 3D viewer uses [Three.js 0.180.0 under the MIT license](web/vendor/three.LICENSE).
+FM-1 Recase is an independent project by **ekiM**. M-VAVE and FM-1 are names of their respective owner. See the [fit guide](FIT.md#measurement-sources) for the measurement sources and the [Three.js license](web/vendor/three.LICENSE) for the viewer dependency.

@@ -55,4 +55,4 @@ for page in output.glob("*.html"):
 PY
 mkdir -p "$output_dir/assets/downloads" "$output_dir/assets/views"
 cp export/{FM1.3mf,FM1.svg,profile.json,top.stl,base.stl} "$output_dir/assets/downloads/"
-cp views/{front,inside,parts,rear,under}.png "$output_dir/assets/views/"
+cp views/{front,inside,parts,rear,top,under}.png "$output_dir/assets/views/"

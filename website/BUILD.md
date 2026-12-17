@@ -19,7 +19,7 @@ python3 -m pip install -r .ekim-pages/requirements.txt
 bash website/build.sh
 ```
 
-Open `build/pages/index.html`. The output is ignored by Git. To use a template that you already cloned, pass its path as the first argument to `website/build.sh`.
+Open `build/pages/index.html` to preview the English site. Each build replaces the generated output and copies the tracked default print files and gallery images into it. Git ignores `build/pages/`. To use an existing checkout of the pinned template, pass its path as the first argument to `website/build.sh`. Pass a dedicated output directory as the second argument to build elsewhere.
 
 ## Build in GitHub Actions
 
