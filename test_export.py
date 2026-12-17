@@ -19,18 +19,35 @@ class ExportTest(unittest.TestCase):
         params = json.loads((FOLDER / "profile.json").read_text())
         self.assertEqual(params.keys(), generate.DEFAULTS.keys())
         self.assertEqual(generate.configure(params)[0], params)
+        self.assertEqual(generate.configure(params | {"insert_t": 1.65, "foot_h": 2.9})[0], params)
         with self.assertRaises(ValueError):
             generate.configure({"screw": 2})
         with self.assertRaises(ValueError):
             generate.configure({"mounts": [[1, 2]]})
+
+    def test_rear_ports(self):
+        p = json.loads((FOLDER / "profile.json").read_text())
+        shell = trimesh.load_mesh(FOLDER / "top.stl")
+        # In print orientation the rear wall spans Y=0 to Y=wall.
+        for depth in (p["wall"] * 0.1, p["wall"] * 0.9):
+            segments = trimesh.intersections.mesh_plane(shell, [0, 1, 0], [0, depth, 0])
+            xz = segments[:, :, [0, 2]]
+            for port in ("audio", "midi", "usb", "power", "led"):
+                with self.subTest(port=port, depth=depth):
+                    x, z, width, height, _ = p[port]
+                    center = np.array([x, p["height"]-z])
+                    half_size = np.array([width, height]) / 2 + p["gap"]
+                    inside = np.all(abs(xz-center) <= half_size+0.001, axis=(1, 2))
+                    contour = xz[inside].reshape(-1, 2)
+                    self.assertGreater(len(contour), 0)
+                    np.testing.assert_allclose(contour.min(axis=0), center-half_size, atol=1e-4)
+                    np.testing.assert_allclose(contour.max(axis=0), center+half_size, atol=1e-4)
 
     def test_geometry(self):
         p = json.loads((FOLDER / "profile.json").read_text())
         expected = {
             "top": (p["width"], p["depth"], p["height"]-p["seam"]),
             "base": (p["width"], p["depth"], p["pcb_z"]),
-            "ports": (p["port_width"]+3.3, p["port_top"]-p["seam"]-p["fit"], p["insert_t"]),
-            "foot": (p["foot_d"], p["foot_d"], p["foot_h"]+p["foot_seat"]-p["foot_tape"]),
         }
         with zipfile.ZipFile(FOLDER / "FM1.3mf") as archive:
             self.assertIsNone(archive.testzip())
@@ -38,7 +55,7 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(model.attrib["unit"], "millimeter")
         resources = {o.attrib["id"]: o for o in model.findall("{*}resources/{*}object")}
         items = model.findall("{*}build/{*}item")
-        self.assertEqual(len(items), 7)
+        self.assertEqual(len(items), 2)
         seen, bounds = [], []
         for item in items:
             obj = resources[item.attrib["objectid"]]
@@ -61,7 +78,7 @@ class ExportTest(unittest.TestCase):
                 self.assertGreaterEqual(max(mesh.bounds[0,:2]-other[1,:2]), 6.99)
             bounds.append(mesh.bounds)
             seen.append(name)
-        self.assertCountEqual(seen, ["top","base","ports"] + ["foot"]*4)
+        self.assertCountEqual(seen, ["top","base"])
 
 
 if __name__ == "__main__":

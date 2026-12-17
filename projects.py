@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-from generate import load_stl
+from generate import PARTS, load_stl
 
 
 @dataclass(frozen=True)
@@ -100,30 +100,25 @@ def options():
 
 def layout(folder, bed, named):
     # CLI positions translate the original STL origin, which varies by part.
-    sizes = {}
-    plates = []
-    for title, parts in (("Enclosure", ["top", "base"]), ("Rear insert and feet", ["ports"] + ["foot"]*4)):
-        items = []
-        x = y = 12.0
-        row = 0
-        for part in parts:
-            path = folder / (part + ".stl")
-            if part not in sizes:
-                points, _ = load_stl(path)
-                xs, ys, _ = zip(*points)
-                sizes[part] = min(xs), min(ys), max(xs)-min(xs), max(ys)-min(ys)
-            xmin, ymin, width, depth = sizes[part]
-            if x+width > bed-12:
-                x, y, row = 12., y+row+8, 0
-            if x+width > bed-12 or y+depth > bed-12:
-                raise ValueError(f"The {part} does not fit on this plate. Use the universal export.")
-            items.append(dict(path=str(path), count=1, filaments=[1],
-                              pos_x=[x-xmin], pos_y=[y-ymin], pos_z=[0]))
-            x += width+8
-            row = max(row, depth)
-        # Anycubic Next requires empty plate names in its CLI.
-        plates.append(dict(plate_name=title if named else "", need_arrange=False, objects=items))
-    return {"plates": plates}
+    items = []
+    x = y = 12.0
+    row = 0
+    for part in reversed(PARTS):
+        path = folder / (part + ".stl")
+        points, _ = load_stl(path)
+        xs, ys, _ = zip(*points)
+        xmin, ymin = min(xs), min(ys)
+        width, depth = max(xs)-xmin, max(ys)-ymin
+        if x+width > bed-12 and items:
+            x, y, row = 12., y+row+8, 0
+        if x+width > bed-12 or y+depth > bed-12:
+            raise ValueError(f"The {part} does not fit on this plate. Use the universal export.")
+        items.append(dict(path=str(path), count=1, filaments=[1],
+                          pos_x=[x-xmin], pos_y=[y-ymin], pos_z=[0]))
+        x += width+8
+        row = max(row, depth)
+    # Anycubic Next requires empty plate names in its CLI.
+    return {"plates": [dict(plate_name="Enclosure" if named else "", need_arrange=False, objects=items)]}
 
 
 def check_plates(archive, metadata, bed):
@@ -184,11 +179,11 @@ def project(folder, target, material):
             model = ET.fromstring(archive.read("Metadata/model_settings.config"))
             settings = json.loads(archive.read("Metadata/project_settings.config"))
             counts = [len(plate.findall("model_instance")) for plate in model.findall("plate")]
-            if (archive.testzip() or counts != [2, 5] or settings["printer_settings_id"] != machine
+            if (archive.testzip() or counts != [len(PARTS)] or settings["printer_settings_id"] != machine
                     or settings["filament_type"] != [material]):
                 raise ValueError("3MF verification failed. Check the plate count, printer and material.")
             check_plates(archive, model, bed)
         info = run("--allow-newer-file", "--info", str(path))
-        if info.count("manifold = yes") != 7:
-            raise ValueError("The slicer could not reopen all seven solid parts.")
+        if info.count("manifold = yes") != len(PARTS):
+            raise ValueError("The slicer could not reopen both solid parts.")
         return path.name, path.read_bytes()

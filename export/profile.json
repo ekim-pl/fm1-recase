@@ -123,10 +123,6 @@
   ],
   "glass_seat": 0.85,
   "screen_d": 31,
-  "port_x": -27,
-  "port_width": 56,
-  "port_top": 15.1,
-  "insert_t": 1.65,
   "audio": [
     -5.7,
     9.4,
@@ -182,8 +178,6 @@
   ],
   "foot_d": 13.6,
   "foot_seat": 1.0,
-  "foot_h": 2.9,
-  "foot_tape": 0.15,
   "speaker": [
     -57.9,
     34

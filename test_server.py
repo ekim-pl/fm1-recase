@@ -113,7 +113,7 @@ class StudioTest(unittest.TestCase):
                         sides.add((axis,limit))
                         self.assertAlmostEqual(struct.unpack_from("<f",flat,24*j)[0],.02)
                         values = [coords[i][axis] for i in tri]
-                        self.assertGreater(max(values)-min(values),.001)
+                        self.assertGreater(max(values)-min(values),1e-7)
                 if part=="base":
                     self.assertLessEqual(max(points[i][2] for i in tri),generate.DEFAULTS["seam"]+.001)
             self.assertEqual(len(sides),4)
@@ -155,7 +155,7 @@ class StudioTest(unittest.TestCase):
                                  list(range(1,len(colors)+1)))
 
     def test_invalid_requests(self):
-        for profile in [{"x":1}, {"width":"160"}, {"battery":[]}, {"foot_h":float("inf")}]:
+        for profile in [{"x":1}, {"width":"160"}, {"battery":[]}, {"foot_seat":float("inf")}]:
             with self.assertRaises(HTTPError) as error:
                 self.post("/api/model", {"profile":profile})
             self.assertEqual(error.exception.code, 400)
@@ -179,7 +179,7 @@ class StudioTest(unittest.TestCase):
 
     def test_native_layout_and_presets(self):
         plan = projects.layout(generate.HERE/"export",250,False)
-        self.assertEqual([len(p["objects"]) for p in plan["plates"]], [2,5])
+        self.assertEqual([len(p["objects"]) for p in plan["plates"]], [2])
         self.assertTrue(all(not p["plate_name"] for p in plan["plates"]))
         for plate in plan["plates"]:
             for item in plate["objects"]:

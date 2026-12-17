@@ -2,10 +2,10 @@
   <div class="hero-copy">
     <h1 id="project-title">FM-1 Recase</h1>
     <p class="hero-claim">A 3D-printable replacement shell for the M-VAVE FM-1.</p>
-    <p>Reuse the original electronics in a parametric enclosure with an upper shell, a recessed base, a removable rear port insert and four feet.</p>
-    <p><strong>Prototype.</strong> Check the <a href="print.html">fit template and rear insert</a> against your instrument before printing the full case.</p>
+    <p>Reuse the original electronics in a parametric enclosure with an upper shell with integrated rear ports and a recessed base.</p>
+    <p><strong>Prototype.</strong> Check the <a href="print.html">fit template</a> against your instrument before printing the full case.</p>
   </div>
-  <img src="assets/fm1-recase-exploded.webp" width="1122" height="810" alt="Exploded view of the FM-1 enclosure showing the upper shell, recessed base, orange rear insert and feet">
+  <img src="assets/fm1-recase-exploded.webp" width="1122" height="810" alt="Exploded view of the FM-1 enclosure showing the upper shell with integrated rear ports and recessed base">
 </section>
 
 ## Get started

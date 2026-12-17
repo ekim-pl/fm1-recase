@@ -8,9 +8,9 @@ A parametric, 3D-printable replacement shell for the original M-VAVE FM-1 electr
 
 [Project website](https://ekim-pl.github.io/fm1-recase/) · [Polska wersja](https://ekim-pl.github.io/fm1-recase/pl/) · [Quick start](#quick-start) · [Fit guide](FIT.md) · [Default print files](export/)
 
-![FM-1 Recase poster showing the upper shell, recessed base, orange rear insert and feet in an exploded view](website/assets/fm1-recase-poster.webp)
+![FM-1 Recase poster showing the upper shell with integrated rear ports and recessed base in an exploded view](website/assets/fm1-recase-poster.webp)
 
-**Prototype.** The default enclosure body is 161.5 × 96.5 × 18.7 mm, excluding the knobs and feet. Check the fit on your own FM-1 before printing the full case or moving the electronics. Start with the [1:1 A4 fit template](export/FM1.svg) and [rear insert](export/ports.stl).
+**Prototype.** The default enclosure body is 161.5 × 96.5 × 18.7 mm, excluding the knobs. Check the fit on your own FM-1 before printing the full case or moving the electronics. Start with the [1:1 A4 fit template](export/FM1.svg) to check the front and rear openings.
 
 [Assembled](views/front.png) · [Exploded](views/parts.png) · [Interior](views/inside.png) · [Rear ports](views/rear.png) · [Underside](views/under.png)
 
@@ -52,9 +52,9 @@ Open [Case Studio](http://127.0.0.1:18769) for universal exports. Printer-specif
 
 ## Configure and export
 
-1. Open **Dimensions** to adjust the shell, feet, battery, speaker, electronics or connectors. Click **Rebuild preview**, then inspect the assembly, exploded view, interior, rear ports and underside. Browsers without WebGL 2 display reference renders of the default profile.
+1. Open **Dimensions** to adjust the shell, pad recesses, battery, speaker, electronics or connectors. Click **Rebuild preview**, then inspect the assembly with its knobs, keys, buttons and display. The exploded view shows the two printed parts. Choose **Interior** to inspect the base or **Upper shell** to isolate the top and its integrated port openings. Browsers without WebGL 2 display reference renders of the default profile.
 2. Save a profile to reproduce a variant. A full or partial JSON profile can be loaded. Missing dimensions use the defaults. The interface can display inches, while profiles and fit templates use millimeters.
-3. Under **Print files**, choose **Universal** for a generic seven-part 3MF or a supported printer for a two-plate project. Plate one contains the top and base. Plate two contains the rear insert and four feet.
+3. Under **Print files**, choose **Universal** for a generic 3MF or select a supported printer and material. Both exports place the upper shell and base on one plate.
 4. Choose a ZIP, 3MF, individual STL or 1:1 SVG. The ZIP includes the universal exports, configured OpenSCAD source, CLI generator, dimensions and fit guide. It also includes the printer-specific 3MF when selected.
 
 ### Shell artwork and panel graphics
@@ -69,7 +69,7 @@ For the upper shell, choose **Panel graphics → Outline** or **Studio** for kno
 
 **Textured OBJ** is also available without FullSpectrum installed. Extract the ZIP into one directory. Open `top.obj` or `base.obj` at 100% in [OrcaSlicer FullSpectrum](https://github.com/ratdoux/OrcaSlicer-FullSpectrum/releases) with the matching MTL and PNG beside it. Import the material texture as an image map, choose the printer, assign actual filaments and inspect the first layers before saving a project. The exterior faces down. Use this shell in place of the corresponding plain part.
 
-Both artwork formats contain only the selected part. FullSpectrum 0.9.14 crashes on the two-plate assembly in the Docker CLI. Use the standard exports for the remaining parts. Ordinary ZIP, STL, 3MF and dimension profiles omit artwork. Keep your original image for further edits. The exported texture is up to 1536 pixels on its longest side, including a 5% background margin on each edge.
+Both artwork formats contain only the selected part. Use the standard exports for the remaining parts. Ordinary ZIP, STL, 3MF and dimension profiles omit artwork. Keep your original image for further edits. The exported texture is up to 1536 pixels on its longest side, including a 5% background margin on each edge.
 
 | Slicer bundled in Docker | Printer presets |
 | --- | --- |
@@ -86,10 +86,10 @@ Open [fm1.scad](fm1.scad) in OpenSCAD to view the assembly, exploded model, prin
 
 ```sh
 python3 generate.py --out variant --check
-python3 generate.py --profile export/profile.json --set dish=0.65 --set foot_h=3.3 --out variant --check
+python3 generate.py --profile export/profile.json --set dish=0.65 --set foot_seat=0.8 --out variant --check
 ```
 
-The CLI writes a generic 3MF, four STL files, an A4 SVG and the effective JSON profile. Print four copies of `foot.stl` when using individual STLs. Values passed with `--set` override the profile. Use `--openscad` to supply an absolute executable path if needed. If you omit `--out`, the generator writes to `export/` and replaces the bundled default files.
+The CLI writes a generic 3MF, two STL files, an A4 SVG and the effective JSON profile. Print one upper shell and one base. Values passed with `--set` override the profile. Use `--openscad` to supply an absolute executable path if needed. If you omit `--out`, the generator writes to `export/` and replaces the bundled default files.
 
 ## Development
 

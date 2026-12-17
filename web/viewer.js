@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.min.js';
+import {previewControls} from './controls.js';
 
-const angles = {front:[19,49], parts:[20,34], inside:[-17,63], rear:[195,17], under:[160,-55]};
+const angles = {front:[19,49], parts:[20,34], inside:[-17,63], top:[202,45]};
 const degrees = Math.PI / 180;
 
 function readSTL(bytes) {
@@ -20,7 +21,7 @@ function readSTL(bytes) {
 export function viewer(colors) {
   const canvas = document.querySelector('.stage canvas');
   const buttons = [...document.querySelectorAll('[data-view]')];
-  let view = 'parts', yaw, pitch, zoom, model, profile;
+  let view = 'front', yaw, pitch, zoom, model, profile;
   const context = canvas.getContext('webgl2', {alpha:true, antialias:true});
   if (!context) {
     canvas.hidden = document.querySelector('.tools').hidden = document.querySelector('.colors').hidden = true;
@@ -68,8 +69,13 @@ export function viewer(colors) {
   function draw() {
     if (!profile || !canvas.clientWidth) return;
     const aspect = canvas.clientWidth / canvas.clientHeight;
-    const center = view==='parts' ? profile.height*.5+14 : view==='inside' ? 3 : profile.height*.5;
-    const vertical = view==='parts' ? 158 : view==='rear' ? 96 : 139;
+    const center = {
+      parts: profile.height/2+14,
+      inside: 3,
+      front: profile.height/2+3,
+      top: (profile.height+profile.seam)/2
+    }[view];
+    const vertical = view==='parts' ? 158 : 139;
     const scale = Math.max(profile.width/161.5, profile.depth/96.5, 1);
     const half = scale * Math.max(vertical*1.30,215/aspect)/(2*zoom);
     Object.assign(camera,{left:-half*aspect,right:half*aspect,top:half,bottom:-half});
@@ -88,20 +94,15 @@ export function viewer(colors) {
     buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.view===name));
     if (!profile) return;
     const p = profile, d = name==='parts' ? 34 : 0;
-    for (const mesh of model.children) {
-      mesh.visible = name!=='inside' || mesh.name==='base';
-      switch (mesh.name) {
-        case 'base': mesh.position.set(0,-p.depth/2,0); break;
-        case 'top': mesh.position.set(0,p.depth/2,p.height+d); mesh.rotation.x=Math.PI; break;
-        case 'ports': mesh.position.set(p.port_x,p.depth/2+d*.72,p.seam+d); mesh.rotation.x=Math.PI/2; break;
-        case 'foot': {
-          const [x,y] = p.feet[mesh.userData.i];
-          mesh.position.set(x,y-p.depth/2,p.foot_seat-p.foot_tape-d/2);
-          mesh.rotation.x=Math.PI;
-        }
-      }
-    }
-    plane.position.z = name==='inside' ? -.05 : -p.foot_h-d/2-.05;
+    const base = model.getObjectByName('base');
+    base.visible = name!=='top';
+    base.position.set(0,-p.depth/2,0);
+    const top = model.getObjectByName('top');
+    top.visible = name!=='inside';
+    top.position.set(0,p.depth/2,p.height+d);
+    top.rotation.x = Math.PI;
+    model.getObjectByName('controls').visible = name==='front';
+    plane.position.z = (name==='top' ? p.seam : 0)-.05;
     draw();
   }
 
@@ -111,25 +112,28 @@ export function viewer(colors) {
       const response = await fetch('/models/'+id+'/'+part+'.stl');
       if(!response.ok) throw Error('Unable to load '+part+'.stl');
       const geometry = readSTL(await response.arrayBuffer());
-      if(part==='top'||part==='base'){
-        const response=await fetch('/models/'+id+'/'+part+'.uv');
-        if(!response.ok)throw Error('Unable to load artwork coordinates');
-        const uv=new Float32Array(await response.arrayBuffer());
-        const size=geometry.attributes.position.count*2;
-        if(uv.length!==size*2)throw Error('Artwork mesh mismatch');
-        geometry.userData.layouts=[uv.subarray(0,size),uv.subarray(size)].map(a=>new T.BufferAttribute(a,2));
-        geometry.setAttribute('uv',geometry.userData.layouts[1]);
-      }
-      for (let i=0;i<(part==='foot'?4:1);i++) {
-        const mesh = new T.Mesh(geometry,materials[part]);
-        mesh.name=part;
-        mesh.userData.i=i;
-        mesh.castShadow = mesh.receiveShadow = true;
-        next.add(mesh);
-      }
+      const uvResponse=await fetch('/models/'+id+'/'+part+'.uv');
+      if(!uvResponse.ok)throw Error('Unable to load artwork coordinates');
+      const uv=new Float32Array(await uvResponse.arrayBuffer());
+      const size=geometry.attributes.position.count*2;
+      if(uv.length!==size*2)throw Error('Artwork mesh mismatch');
+      geometry.userData.layouts=[uv.subarray(0,size),uv.subarray(size)].map(a=>new T.BufferAttribute(a,2));
+      geometry.setAttribute('uv',geometry.userData.layouts[1]);
+      const mesh = new T.Mesh(geometry,materials[part]);
+      mesh.name=part;
+      mesh.castShadow = mesh.receiveShadow = true;
+      next.add(mesh);
     }));
+    next.add(previewControls(params));
     if (model) {
-      model.children.forEach(m=>m.geometry.dispose());
+      const geometries = new Set(), controlMaterials = new Set();
+      model.traverse(object=>{
+        if (!object.isMesh) return;
+        geometries.add(object.geometry);
+        if (object.parent.name==='controls') controlMaterials.add(object.material);
+      });
+      geometries.forEach(geometry=>geometry.dispose());
+      controlMaterials.forEach(material=>material.dispose());
       scene.remove(model);
     }
     scene.add(next);

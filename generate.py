@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
-PARTS = ("base", "top", "ports", "foot")
+PARTS = ("base", "top")
+LEGACY_FIELDS = {"port_x", "port_width", "port_top", "insert_t", "foot_h", "foot_tape"}
 SOURCE = (HERE / "fm1.scad").read_text(encoding="utf-8")
 FIELDS = re.compile(r"^(\w+) = ([^;\n]+);", re.M)
 DEFAULTS = {k: json.loads(v) for k, v in FIELDS.findall(SOURCE.split("/* [Hidden]")[0])
@@ -21,6 +22,8 @@ DEFAULTS = {k: json.loads(v) for k, v in FIELDS.findall(SOURCE.split("/* [Hidden
 
 
 def configure(changes):
+    changes = {key: value for key, value in changes.items() if key not in LEGACY_FIELDS}
+
     def validate(key, v, model):
         if isinstance(model, list):
             if not isinstance(v, list) or len(v) != len(model):
@@ -84,15 +87,9 @@ def write_3mf(folder):
         for a, b, c in faces:
             ET.SubElement(triangles, "triangle", v1=str(a), v2=str(b), v3=str(c))
         xs, ys, zs = zip(*points)
-        if name == "ports":
-            last_row = y
-            start = max(xs)-min(xs)+7
-        for copy in range(4 if name == "foot" else 1):
-            x = start + copy * (max(xs)-min(xs)+7) if name == "foot" else 0
-            row = last_row if name == "foot" else y
-            shift = (x-min(xs), row-min(ys), -min(zs))
-            transform = "1 0 0 0 1 0 0 0 1 " + " ".join(f"{n:.9g}" for n in shift)
-            ET.SubElement(build, "item", objectid=str(i), transform=transform)
+        shift = (-min(xs), y-min(ys), -min(zs))
+        transform = "1 0 0 0 1 0 0 0 1 " + " ".join(f"{n:.9g}" for n in shift)
+        ET.SubElement(build, "item", objectid=str(i), transform=transform)
         y += max(ys) - min(ys) + 7
 
     with ZipFile(folder / "FM1.3mf", "w", ZIP_DEFLATED) as z:
@@ -160,15 +157,12 @@ def template(p, path):
             label(cx+p["battery"][0]-13, y+5+d-p["battery"][1], "Battery", 3, "#598536")
     y = 2*d + 59
     label(16, y, "03    PORTS  /  exterior view", 3.2, blue)
-    g = view(50+p["port_x"], y+5+p["port_top"])
-    g.set("transform", f'translate({50+p["port_x"]} {y+5+p["port_top"]}) scale(-1 -1)')
-    h = p["port_top"]-p["seam"]-p["fit"]
-    ET.SubElement(g, "rect", x=str(p["port_x"]-p["port_width"]/2), y=str(p["seam"]),
-                  width=str(p["port_width"]), height=str(h), stroke=black)
+    g = view(cx, y+5+p["height"])
+    g.set("transform", f'translate({cx} {y+5+p["height"]}) scale(-1 -1)')
+    ET.SubElement(g, "rect", x=str(-w/2), y=str(p["seam"]),
+                  width=str(w), height=str(p["height"]-p["seam"]), stroke=black)
     for k in ("audio", "midi", "usb", "power", "led"):
         rect(g, p[k], gap)
-    label(94, y+9, "Screw centers in red  /  X and Y in mm", 3, red)
-    label(94, y+15, "X from center, Y from front edge.")
     label(16, y+28, "The board outline and mounts are estimates. Check the fit before assembly.", 3)
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 

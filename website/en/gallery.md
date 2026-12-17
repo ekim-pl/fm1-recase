@@ -4,7 +4,7 @@ These CAD renders show the default profile.
 
 <ul class="gallery-grid">
   <li><a href="assets/views/parts.png">
-    <img src="assets/views/parts.png" width="1280" height="920" alt="Upper shell, recessed base, rear insert and feet separated for inspection">
+    <img src="assets/views/parts.png" width="1280" height="920" alt="Upper shell and recessed base separated for inspection">
     <span>Exploded</span>
   </a></li>
   <li><a href="assets/views/front.png">
@@ -16,11 +16,11 @@ These CAD renders show the default profile.
     <span>Interior</span>
   </a></li>
   <li><a href="assets/views/rear.png">
-    <img src="assets/views/rear.png" width="1024" height="430" loading="lazy" alt="Rear of the enclosure showing the removable port insert">
+    <img src="assets/views/rear.png" width="1024" height="430" loading="lazy" alt="Rear of the enclosure showing the ports integrated into the upper shell">
     <span>Rear ports</span>
   </a></li>
   <li><a href="assets/views/under.png">
-    <img src="assets/views/under.png" width="1050" height="680" loading="lazy" alt="Recessed underside of the base with circular feet and speaker grille">
+    <img src="assets/views/under.png" width="1050" height="680" loading="lazy" alt="Recessed underside of the base with adhesive pad recesses and speaker grille">
     <span>Underside</span>
   </a></li>
 </ul>

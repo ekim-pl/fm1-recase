@@ -7,15 +7,9 @@ module board(){
 }
 translate([width,0,0])cube(1);
 intersection(){top();translate([0,0,-0.01])base();}
-intersection(){insert();top();}
-intersection(){insert();translate([0,0,-0.01])base();}
-intersection(){board();union(){base();top();insert();}}
+intersection(){board();union(){base();top();}}
 intersection(){battery_space();base();}
 if(speaker_mount)intersection(){
     pin(speaker,speaker_d,floor_t+speaker_rise+0.01,speaker_h-0.01);
     union(){base();battery_space();}
-}
-intersection(){
-    base();
-    union()for(p=feet)translate([p.x,p.y,foot_seat-foot_tape-0.01])rotate([180,0,0])foot();
 }

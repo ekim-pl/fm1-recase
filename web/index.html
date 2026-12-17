@@ -26,10 +26,10 @@
       </div>
       <div class="stage">
         <nav id="views" aria-label="Model view">
-          <button data-view="front">Assembly</button><button data-view="parts" aria-pressed="true">Exploded</button>
-          <button data-view="inside">Interior</button><button data-view="rear">Rear ports</button><button data-view="under">Underside</button>
+          <button data-view="front" aria-pressed="true">Assembly</button><button data-view="parts">Exploded</button>
+          <button data-view="inside">Interior</button><button data-view="top">Upper shell</button>
         </nav>
-        <canvas tabindex="0" aria-label="3D enclosure. Drag or use arrow keys to rotate. Scroll to zoom."></canvas>
+        <canvas tabindex="0" aria-label="3D FM-1 preview. Drag or use arrow keys to rotate. Scroll to zoom."></canvas>
         <img id="fallback" hidden alt="Default enclosure view">
         <div class="caption"><span id="hint"><i data-icon="move"></i>Drag to rotate</span>
           <div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
@@ -39,7 +39,7 @@
       <div class="measure">
         <div><small>Enclosure</small><strong id="size">—</strong></div>
         <div><small>Battery clearance</small><strong id="space">—</strong></div>
-        <div><small>Print quantity</small><strong>7 parts</strong></div>
+        <div><small>Print quantity</small><strong>2 parts</strong></div>
       </div>
       <div id="status" role="status" aria-live="polite">Loading enclosure…</div>
       <details class="log"><summary>Generator log</summary><pre id="log"></pre></details>
@@ -57,7 +57,7 @@
           <option value="zip">Complete package (.zip)</option>
           <option value="artwork">Shell artwork · Textured OBJ (.zip)</option>
           <option value="project">3MF project</option>
-          <optgroup label="Individual STL"><option value="top.stl">Upper shell</option><option value="base.stl">Recessed base</option><option value="ports.stl">Rear insert</option><option value="foot.stl">Foot · print 4 copies</option></optgroup>
+          <optgroup label="Individual STL"><option value="top.stl">Upper shell</option><option value="base.stl">Recessed base</option></optgroup>
           <option value="FM1.svg">Fit template · 1:1 (.svg)</option>
         </select></label>
         <section id="art" hidden>
@@ -106,7 +106,7 @@
           <button id="clearArt">Clear image</button>
           <p class="muted" id="objHelp">Extract all three files together. Open the OBJ in FullSpectrum and assign filaments there. Standard exports omit artwork.</p>
         </section>
-        <label class="check"><input type="checkbox" id="check">Run interference check<i title="Checks the shell, feet and simplified PCB, speaker and battery volumes. This takes additional time." data-icon="info"></i></label>
+        <label class="check"><input type="checkbox" id="check">Run interference check<i title="Checks both shell halves and simplified PCB, speaker and battery volumes. This takes additional time." data-icon="info"></i></label>
         <button id="download" class="primary" disabled>Download ZIP<i data-icon="download"></i></button>
         <small id="contents">3MF, STL, CAD, fit template and profile</small>
         <section class="colors">

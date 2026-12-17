@@ -18,16 +18,17 @@ function icon(name){
 document.querySelectorAll('i[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
 
 const groups = {
-  'Shell & fit': {width:'Width',depth:'Depth',height:'Body height',corner:'Corner radius',wall:'Wall thickness',face:'Face thickness',seam:'Split height',gap:'Opening clearance per side',fit:'Guide clearance per side',front_clips:'Front clips'},
-  'Base & feet': {floor_t:'Inner floor height',dish:'Underside recess',foot_d:'Foot diameter',foot_h:'Exposed foot height',foot_seat:'Foot recess',foot_tape:'Foot adhesive',feet:'Foot centers'},
+  'Shell & fit': {width:'Width',depth:'Depth',height:'Body height',corner:'Corner radius',wall:'Wall thickness',face:'Face thickness',seam:'Split height',gap:'Opening clearance per side',fit:'Rim clearance per side',front_clips:'Front clips'},
+  'Base & pad recesses': {floor_t:'Inner floor height',dish:'Underside recess',foot_d:'Pad diameter',foot_seat:'Pad recess depth',feet:'Pad centers'},
   'Battery': {battery_guides:'Positioning guides',battery_gap:'Side clearance',tape:'Tape thickness',battery:'Battery pack'},
   'Speaker': {speaker_mount:'Speaker mount',speaker_d:'Basket diameter',speaker_h:'Speaker height',speaker_rise:'Rim support height',grille_d:'Grille diameter',lug_pilot:'Mounting hole diameter',speaker:'Center',lug:'Ear offset'},
   'PCB & screws': {pcb_w:'PCB width',pcb_d:'PCB depth',pcb_t:'PCB thickness',pcb_y:'Center Y',pcb_z:'Bottom Z',post_d:'Top post diameter',base_post_d:'Base post diameter',pilot:'Pilot diameter',through:'Through hole diameter',head:'Head diameter',head_depth:'Head recess depth',mounts:'Screw centers'},
   'Front panel': {knob_d:'Knob opening',glass_seat:'Lens recess',screen_d:'Display window',glass:'Lens',keys:'Keyboard',oct:'Octave buttons',pads:'Function buttons',knobs:'Knob centers'},
-  'Rear insert': {port_x:'Center X',port_width:'Insert width',port_top:'Top Z',insert_t:'Thickness',audio:'Audio',midi:'MIDI',usb:'USB-C',power:'Power switch',led:'LED'}
+  'Rear ports': {audio:'Audio',midi:'MIDI',usb:'USB-C',power:'Power switch',led:'LED'}
 };
-const colors={top:'#e7e6d9',base:'#38525a',ports:'#ed8642',foot:'#242e30'};
-const names={top:'Upper shell',base:'Recessed base',ports:'Rear insert',foot:'Feet'};
+const legacyFields=new Set(['port_x','port_width','port_top','insert_t','foot_h','foot_tape']);
+const colors={top:'#e7e6d9',base:'#38525a'};
+const names={top:'Upper shell',base:'Recessed base'};
 const preview=viewer(colors);
 let defaults, profile, rendered, working=false;
 const unit=()=>$('unit').value;
@@ -106,7 +107,7 @@ function settings(){
       const rows=Array.isArray(val[0])?val:[val];
       const head=document.createElement('p');head.textContent=label;head.className='param';panel.append(head);
       const columns=val.length===5 && rows.length===1 ?
-        (key==='battery'?['X','Y','W','D','H']:group==='Rear insert'?['X','Z','W','H','R']:['X','Y','W','D','R']) : ['X','Y'];
+        (key==='battery'?['X','Y','W','D','H']:group==='Rear ports'?['X','Z','W','H','R']:['X','Y','W','D','R']) : ['X','Y'];
       rows.forEach((v,i)=>{
         const grid=document.createElement('div');grid.className='grid';
         columns.forEach((col,j)=>field(grid, rows.length===1?col:col+(i+1),v,j,label+' '+(i+1)+' '+col));
@@ -159,9 +160,9 @@ function format(){
     fullspectrum:['Download 3MF',names[part]+' · Snapmaker U1 · editable image map'],
     artwork:['Download artwork',names[part]+' · OBJ, MTL and PNG'],
     zip:['Download ZIP',native?'Printer project, universal files, CAD and profile':'3MF, STL, CAD, fit template and profile'],
-    project:['Download 3MF',native?'Two plates · 0.4 mm nozzle · review before slicing':'One plate · 7 parts · no machine preset'],
+    project:['Download 3MF',native?'One plate · 0.4 mm nozzle · review before slicing':'One plate · 2 parts · no machine preset'],
     'FM1.svg':['Download SVG','Print at 100% and check the 50 mm line']
-  }[kind]||['Download STL',kind==='foot.stl'?'One foot · print four copies':'Single part · coordinates in millimeters'];
+  }[kind]||['Download STL','Single part · coordinates in millimeters'];
   $('download').firstChild.textContent=title;
   $('contents').textContent=description;
   $('download').disabled=working||!$('fields').checkValidity()||(!$('art').hidden&&!hasArt());
@@ -188,7 +189,7 @@ async function build(download=false){
       const {key}=await (await post('model',{profile,check})).json();
       await preview.load(key,profile);
       rendered=JSON.stringify(profile);
-      report(check?'Interference check passed for the modeled envelopes.':'Preview ready · 4 unique meshes, 7 printed parts.');
+      report(check?'Interference check passed for the modeled envelopes.':'Preview ready · 2 printed parts.');
     }
     if(download){
       if(!$('art').hidden){
@@ -384,6 +385,7 @@ async function start(){
       if(!data || Array.isArray(data) || typeof data!=='object') throw Error('Expected a JSON profile.');
       const next=structuredClone(defaults);
       for(const [key,val] of Object.entries(data)){
+        if(legacyFields.has(key)) continue;
         if(!Object.hasOwn(defaults,key)) throw Error('Unknown parameter '+key);
         next[key]=validate(val,defaults[key],key);
       }
